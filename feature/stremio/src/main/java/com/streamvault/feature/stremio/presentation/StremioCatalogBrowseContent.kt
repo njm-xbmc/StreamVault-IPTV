@@ -162,7 +162,8 @@ internal fun StremioCatalogBrowseContent(
             Text(stringResource(message), style = MaterialTheme.typography.bodyLarge, color = AppColors.TextSecondary)
             Spacer(Modifier.height(12.dp))
             TvButton(onClick = { showLibrary = true }) { Text(stringResource(R.string.stremio_library)) }
-            TvButton(onClick = onManageAddons) { Text(stringResource(R.string.stremio_manage_addons)) }
+            // B2B STREAMVAULT: the provider manages the add-ons, so there's no add-on list to go to.
+            if (!com.streamvault.domain.b2b.B2BManaged.locked) TvButton(onClick = onManageAddons) { Text(stringResource(R.string.stremio_manage_addons)) }
         }
         return
     }
@@ -170,7 +171,7 @@ internal fun StremioCatalogBrowseContent(
         if (isPhone) {
             StremioPhoneCenteredState(modifier.padding(horizontal = stremioPhoneInnerGutter())) {
                 StremioPhoneStateText(stringResource(R.string.stremio_no_supported_catalogs))
-                StremioPhoneSecondaryButton(
+                if (!com.streamvault.domain.b2b.B2BManaged.locked) StremioPhoneSecondaryButton(
                     label = stringResource(R.string.stremio_manage_addons),
                     onClick = onManageAddons,
                     modifier = Modifier.fillMaxWidth()
@@ -186,7 +187,8 @@ internal fun StremioCatalogBrowseContent(
             StremioCatalogSelectionNoticeMessage(state.selectionNotice)
             Text(stringResource(R.string.stremio_no_supported_catalogs), color = AppColors.TextSecondary)
             Spacer(Modifier.height(12.dp))
-            TvButton(onClick = onManageAddons) { Text(stringResource(R.string.stremio_manage_addons)) }
+            // B2B STREAMVAULT: the provider manages the add-ons, so there's no add-on list to go to.
+            if (!com.streamvault.domain.b2b.B2BManaged.locked) TvButton(onClick = onManageAddons) { Text(stringResource(R.string.stremio_manage_addons)) }
         }
         return
     }
@@ -244,7 +246,7 @@ internal fun StremioCatalogBrowseContent(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            TvIconButton(onClick = onManageAddons, modifier = Modifier.size(32.dp)) {
+            if (!com.streamvault.domain.b2b.B2BManaged.locked) TvIconButton(onClick = onManageAddons, modifier = Modifier.size(32.dp)) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.stremio_manage_addons))
             }
             Text(

@@ -173,9 +173,9 @@ internal class NavControllerNavigator(
 
 /**
  * B2B STREAMVAULT: sources and add-ons come only from the provider's panel, so the screens that add, edit or show
- * them (provider setup, single stream, add-ons, plugins) don't open.
+ * them (provider setup, single stream, plugins) don't open. The add-ons tab opens on their catalogues only.
  */
 internal fun AppDestination.closedByPanel(): Boolean = com.streamvault.domain.b2b.B2BManaged.locked && when (this) {
-    is AppDestination.ProviderSetup, is AppDestination.SingleStream, AppDestination.Addons, AppDestination.Plugins -> true
+    is AppDestination.ProviderSetup, is AppDestination.SingleStream, AppDestination.Plugins -> true
     else -> false
 }

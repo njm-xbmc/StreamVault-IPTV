@@ -26,7 +26,34 @@ fun NavGraphBuilder.registerStremioGraph(
     onTopLevelDestinationRequested: (AppDestination) -> Unit,
     scaffold: StremioScaffoldContent
 ) {
-    composable(StremioRoutePatterns.ADDONS) {
+    composable(StremioRoutePatterns.ADDONS) { addonsEntry ->
+        // B2B STREAMVAULT: the add-ons come from the provider's panel, so this tab opens straight on their
+        // movies and series (browse); the add-on list, install, set-up and accounts stay closed.
+        if (com.streamvault.domain.b2b.B2BManaged.locked) {
+            val addonsViewModel: AddonsViewModel = hiltViewModel(viewModelStoreOwner = addonsEntry)
+            val browseViewModel: StremioCatalogBrowseViewModel = hiltViewModel(viewModelStoreOwner = addonsEntry)
+            StremioVisibilityHost(
+                scaffold = scaffold,
+                onOpenSettings = { actions.navigate(AppDestination.Settings()) },
+                title = stringResource(R.string.stremio_browse_title),
+                content = { accessState ->
+                    StremioBrowseScreen(
+                        scaffold = scaffold,
+                        showContinueWatching = accessState.showContinueWatching,
+                        addonsViewModel = addonsViewModel,
+                        browseViewModel = browseViewModel,
+                        onManageAddons = {},
+                        onOpenItem = { addonId, preview ->
+                            navController.navigate(StremioRoutePatterns.itemRoute(addonId, preview))
+                        },
+                        onOpenHistory = { history, originAddonId ->
+                            navController.navigate(StremioRoutePatterns.historyRoute(originAddonId, history))
+                        }
+                    )
+                }
+            )
+            return@composable
+        }
         StremioVisibilityHost(
             scaffold = scaffold,
             onOpenSettings = { actions.navigate(AppDestination.Settings()) },

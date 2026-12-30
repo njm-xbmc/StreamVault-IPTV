@@ -107,7 +107,7 @@ internal fun StremioCatalogEmptyPhone(
                 modifier = Modifier.fillMaxWidth(),
             )
         }
-        StremioPhoneSecondaryButton(
+        if (!com.streamvault.domain.b2b.B2BManaged.locked) StremioPhoneSecondaryButton(
             label = stringResource(R.string.stremio_manage_addons),
             onClick = onManageAddons,
             modifier = Modifier.fillMaxWidth(),
