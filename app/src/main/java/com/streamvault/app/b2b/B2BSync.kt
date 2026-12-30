@@ -36,6 +36,7 @@ class B2BSync @Inject constructor(
     private val validateAndAddProvider: ValidateAndAddProvider,
     private val providers: ProviderRepository,
     private val addons: StremioAddonRepository,
+    private val sections: com.streamvault.domain.settings.SettingsOperations,
 ) {
     enum class State { IDLE, WORKING, READY, FAILED }
 
@@ -154,20 +155,39 @@ class B2BSync @Inject constructor(
     }
 
     /**
-     * A new source only has its channel list at first: movies, series and the guide are imported the way
-     * "Refresh" in Settings → Sources does it (that page is closed in B2B), once per source.
+     * A new source only has its channel list at first: Live TV, movies and series are imported section by section,
+     * exactly as Settings → Sources → Refresh does (that page is closed in B2B), and the guide is queued. Once per
+     * source; a section that fails is tried again at the next start.
      */
     private suspend fun importNew() {
+        val known = providers.getProviders().first().associateBy { it.id }
         val ids = prefs.all.filterKeys { it.startsWith("p:") }.values.mapNotNull { it as? Long }
         for (id in ids) {
-            if (prefs.getBoolean("imported:$id", false)) continue
-            val r = runCatching { providers.refreshProviderData(id, force = true) }.getOrNull()
-            if (r is Result.Success) {
-                prefs.edit().putBoolean("imported:$id", true).apply()
-            } else {
-                val why = (r as? Result.Error)?.message ?: "no answer"
-                B2B.sendLog("B2B STREAMVAULT sync report\n\nImport of movies and series failed: $why")
+            if (prefs.getBoolean("sections:$id", false)) continue
+            val provider = known[id] ?: continue
+            val lines = mutableListOf("Importing ${provider.name}")
+            var allOk = true
+            val m3u = provider.type == com.streamvault.domain.model.ProviderType.M3U
+            val plan = if (m3u) listOf(com.streamvault.domain.settings.SettingsSyncSection.LIVE)
+            else listOf(
+                com.streamvault.domain.settings.SettingsSyncSection.LIVE,
+                com.streamvault.domain.settings.SettingsSyncSection.MOVIES,
+                com.streamvault.domain.settings.SettingsSyncSection.SERIES,
+            )
+            for (section in plan) {
+                val r = runCatching {
+                    if (m3u) sections.syncPlaylistCatalog(id) else sections.syncProviderSection(id, section)
+                }.getOrElse { Result.Error(it.message ?: it::class.simpleName.orEmpty()) }
+                when (r) {
+                    is Result.Success -> lines += "${section.name}: done"
+                    is Result.Error -> { allOk = false; lines += "${section.name}: failed: ${r.message}" }
+                    Result.Loading -> { allOk = false; lines += "${section.name}: no answer" }
+                }
             }
+            runCatching { sections.scheduleBackgroundEpgSync(id) }
+            if (allOk) prefs.edit().putBoolean("sections:$id", true).apply()
+            android.util.Log.i(TAG, lines.joinToString(" | "))
+            B2B.sendLog("B2B STREAMVAULT sync report\n\n" + lines.joinToString("\n"))
         }
     }
 
