@@ -102,6 +102,7 @@ class B2BSync @Inject constructor(
         if (ok) {
             prefs.edit().putString("applied_for", user).apply()
             _state.value = State.READY
+            scope.launch { importNew() }
         } else {
             _state.value = if (hasApplied) State.READY else State.FAILED
         }
@@ -150,6 +151,24 @@ class B2BSync @Inject constructor(
         keep.forEach { (k, id) -> edit.putLong("p:$k", id) }
         edit.apply()
         mainId?.let { providers.setActiveProvider(it) }
+    }
+
+    /**
+     * A new source only has its channel list at first: movies, series and the guide are imported the way
+     * "Refresh" in Settings → Sources does it (that page is closed in B2B), once per source.
+     */
+    private suspend fun importNew() {
+        val ids = prefs.all.filterKeys { it.startsWith("p:") }.values.mapNotNull { it as? Long }
+        for (id in ids) {
+            if (prefs.getBoolean("imported:$id", false)) continue
+            val r = runCatching { providers.refreshProviderData(id, force = true) }.getOrNull()
+            if (r is Result.Success) {
+                prefs.edit().putBoolean("imported:$id", true).apply()
+            } else {
+                val why = (r as? Result.Error)?.message ?: "no answer"
+                B2B.sendLog("B2B STREAMVAULT sync report\n\nImport of movies and series failed: $why")
+            }
+        }
     }
 
     private suspend fun add(w: Wanted, user: String, pass: String): Long? {
