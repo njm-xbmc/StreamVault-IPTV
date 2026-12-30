@@ -15,7 +15,6 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -59,10 +58,11 @@ class B2BSync @Inject constructor(
         started = true
         if (hasApplied) _state.value = State.READY
         scope.launch {
-            B2B.payload.collectLatest { payload ->
+            // One sync after another (a newer answer from the panel waits for the running sync, never cancels it).
+            B2B.payload.collect { payload ->
                 if (payload == null) {
                     if (!B2B.signedIn.value) clearAll()
-                    return@collectLatest
+                    return@collect
                 }
                 apply(payload)
             }
@@ -90,15 +90,23 @@ class B2BSync @Inject constructor(
         note("Panel sync: source ${if (payload.optString("server").isBlank()) "MISSING" else payload.optString("type").ifBlank { "xtream" }}, " +
             "${payload.optJSONArray("extras")?.length() ?: 0} extra playlists, B2B Vod ${if (payload.optJSONObject("vod")?.optBoolean("on") == true) "on" else "off"}, " +
             "${payload.optJSONObject("vod")?.optJSONArray("addons")?.length() ?: 0} add-ons, ${payload.optJSONArray("live_addons")?.length() ?: 0} Live TV add-ons")
-        val failure = runCatching { applySources(payload, user, pass) }.exceptionOrNull()
+        val failure = attempt { applySources(payload, user, pass) }
         failure?.let { note("Sources failed: ${it::class.simpleName}: ${it.message}") }
-        runCatching { applyAddons(payload) }.exceptionOrNull()?.let { note("Add-ons failed: ${it::class.simpleName}: ${it.message}") }
-        runCatching {
-            note("Now on the device: ${providers.getProviders().first().size} providers, ${addons.observeAddons().first().size} add-ons")
+        attempt { applyAddons(payload) }?.let { note("Add-ons failed: ${it::class.simpleName}: ${it.message}") }
+        attempt {
+            val list = addons.observeAddons().first()
+            note("Now on the device: ${providers.getProviders().first().size} providers, ${list.size} add-ons")
+            for (a in list) {
+                val m = addons.getManifest(a.id)
+                val kinds = m?.resources?.joinToString(", ") { r ->
+                    r.kind.name.lowercase() + ((r.idPrefixes ?: m.idPrefixes)?.let { p -> " " + p.joinToString("/") } ?: "")
+                }.orEmpty()
+                note("  ${a.name}: ${if (a.enabled) "on" else "off"}, offers [$kinds], ${m?.catalogs?.size ?: 0} catalogues")
+            }
         }
         val ok = failure == null
         // Every first set-up and every problem goes to the panel's app log (STREAMVAULT app page).
-        if (!ok || !hasApplied || report.any { it.contains("not added") || it.contains("not installed") || it.contains("failed") }) {
+        run {
             val text = report.joinToString("\n")
             scope.launch { B2B.sendLog("B2B STREAMVAULT sync report\n\n$text") }
         }
@@ -281,6 +289,15 @@ class B2BSync @Inject constructor(
         }
         prefs.edit().clear().apply()
         _state.value = State.IDLE
+    }
+
+    /** Runs a step; its error (never a cancellation, which goes on up) comes back for the report. */
+    private suspend fun attempt(block: suspend () -> Unit): Throwable? = try {
+        block(); null
+    } catch (c: kotlinx.coroutines.CancellationException) {
+        throw c
+    } catch (t: Throwable) {
+        t
     }
 
     private fun JSONArray.objects(): List<JSONObject> = (0 until length()).mapNotNull { optJSONObject(it) }
