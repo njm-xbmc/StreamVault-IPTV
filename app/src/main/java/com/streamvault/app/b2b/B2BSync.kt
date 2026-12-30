@@ -71,13 +71,34 @@ class B2BSync @Inject constructor(
         scope.launch { apply(payload) }
     }
 
+    /** What happened in this sync, sent to the panel's app log (addresses and logins scrubbed). */
+    private val report = mutableListOf<String>()
+
+    private fun note(line: String) {
+        report += line
+        android.util.Log.i(TAG, line)
+    }
+
     private suspend fun apply(payload: JSONObject) = mutex.withLock {
         val user = B2B.user ?: return@withLock
         val pass = B2B.pass ?: return@withLock
         if (!hasApplied) _state.value = State.WORKING
-        val ok = runCatching { applySources(payload, user, pass); applyAddons(payload) }
-            .onFailure { android.util.Log.w(TAG, "Panel sources not applied: ${B2B.scrub(it.message)}") }
-            .isSuccess
+        report.clear()
+        note("Panel sync: source ${if (payload.optString("server").isBlank()) "MISSING" else payload.optString("type").ifBlank { "xtream" }}, " +
+            "${payload.optJSONArray("extras")?.length() ?: 0} extra playlists, B2B Vod ${if (payload.optJSONObject("vod")?.optBoolean("on") == true) "on" else "off"}, " +
+            "${payload.optJSONObject("vod")?.optJSONArray("addons")?.length() ?: 0} add-ons, ${payload.optJSONArray("live_addons")?.length() ?: 0} Live TV add-ons")
+        val failure = runCatching { applySources(payload, user, pass) }.exceptionOrNull()
+        failure?.let { note("Sources failed: ${it::class.simpleName}: ${it.message}") }
+        runCatching { applyAddons(payload) }.exceptionOrNull()?.let { note("Add-ons failed: ${it::class.simpleName}: ${it.message}") }
+        runCatching {
+            note("Now on the device: ${providers.getProviders().first().size} providers, ${addons.observeAddons().first().size} add-ons")
+        }
+        val ok = failure == null
+        // Every first set-up and every problem goes to the panel's app log (STREAMVAULT app page).
+        if (!ok || !hasApplied || report.any { it.contains("not added") || it.contains("not installed") || it.contains("failed") }) {
+            val text = report.joinToString("\n")
+            scope.launch { B2B.sendLog("B2B STREAMVAULT sync report\n\n$text") }
+        }
         if (ok) {
             prefs.edit().putString("applied_for", user).apply()
             _state.value = State.READY
@@ -110,7 +131,9 @@ class B2BSync @Inject constructor(
         for (w in wanted) {
             val stored = prefs.getLong("p:${w.key}", -1L).takeIf { id -> id > 0 && known.any { it.id == id } }
             val id = stored ?: add(w, user, pass)
+            if (stored != null) note("Source already set up: ${w.name}")
             if (id != null) {
+                if (stored == null) note("Source added: ${w.name}")
                 keep[w.key] = id
                 if (w.key.startsWith("main:")) mainId = id
             } else if (w.key.startsWith("main:")) {
@@ -140,8 +163,20 @@ class B2BSync @Inject constructor(
         return when (result) {
             is ValidateAndAddProviderResult.Success -> result.provider.id
             is ValidateAndAddProviderResult.SavedWithWarning -> result.provider.id
-            else -> {
-                android.util.Log.w(TAG, "Panel source not added (${result::class.simpleName})")
+            is ValidateAndAddProviderResult.ValidationError -> {
+                note("Source not added (${w.name}): ${result.message}")
+                null
+            }
+            is ValidateAndAddProviderResult.Error -> {
+                note("Source not added (${w.name}): ${result.message} ${result.exception?.let { it::class.simpleName + ": " + it.message }.orEmpty()}")
+                null
+            }
+            is ValidateAndAddProviderResult.VerificationInconclusive -> {
+                note("Source not added (${w.name}): couldn't verify: ${result.message}")
+                null
+            }
+            is ValidateAndAddProviderResult.TransportConsentRequired -> {
+                note("Source not added (${w.name}): the app asked for consent to use this connection")
                 null
             }
         }
@@ -165,7 +200,7 @@ class B2BSync @Inject constructor(
         for (url in wanted) {
             if (url in have) continue
             val r = addons.installAddon(url)
-            if (r is Result.Error) android.util.Log.w(TAG, "Panel add-on not installed: ${B2B.scrub(r.message)}")
+            if (r is Result.Error) note("Add-on not installed: ${r.message}") else note("Add-on installed")
         }
     }
 
