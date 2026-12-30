@@ -186,7 +186,8 @@ private fun AppTopLevelDestination.toDestinationItem(): AppDestinationItem = whe
     AppTopLevelDestination.DOWNLOADS -> AppDestinationItem(Routes.DOWNLOADS, R.string.nav_downloads, Icons.Outlined.Download, Icons.Filled.Download)
     AppTopLevelDestination.GUIDE -> AppDestinationItem(Routes.EPG, R.string.nav_epg, Icons.Outlined.ViewTimeline, Icons.Filled.ViewTimeline)
     AppTopLevelDestination.SEARCH -> AppDestinationItem(Routes.SEARCH, R.string.search_title, Icons.Default.Search)
-    AppTopLevelDestination.EXTENSIONS -> AppDestinationItem(Routes.PLUGINS, R.string.nav_extensions, Icons.Outlined.Extension, Icons.Filled.Extension)
+    // B2B STREAMVAULT: Extensions opens the panel add-ons' movies and series (Plugins stays closed).
+    AppTopLevelDestination.EXTENSIONS -> AppDestinationItem(if (com.streamvault.domain.b2b.B2BManaged.locked) Routes.ADDONS else Routes.PLUGINS, R.string.nav_extensions, Icons.Outlined.Extension, Icons.Filled.Extension)
     AppTopLevelDestination.SETTINGS -> AppDestinationItem(Routes.SETTINGS, R.string.nav_settings, Icons.Outlined.Settings, Icons.Filled.Settings)
 }
 

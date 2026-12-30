@@ -27,6 +27,6 @@ internal fun AppTopLevelDestination.toAppRoute(): String = when (this) {
     AppTopLevelDestination.DOWNLOADS -> Routes.DOWNLOADS
     AppTopLevelDestination.GUIDE -> Routes.EPG
     AppTopLevelDestination.SEARCH -> Routes.SEARCH
-    AppTopLevelDestination.EXTENSIONS -> Routes.PLUGINS
+    AppTopLevelDestination.EXTENSIONS -> if (com.streamvault.domain.b2b.B2BManaged.locked) Routes.ADDONS else Routes.PLUGINS
     AppTopLevelDestination.SETTINGS -> Routes.SETTINGS
 }
