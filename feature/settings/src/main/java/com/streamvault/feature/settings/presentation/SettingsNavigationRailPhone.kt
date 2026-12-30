@@ -98,7 +98,7 @@ internal fun SettingsNavigationRailPhone(
             contentPadding = PaddingValues(horizontal = spacing.xs, vertical = spacing.xs),
             verticalArrangement = Arrangement.spacedBy(spacing.xxs),
         ) {
-            items(SettingsCategory.entries, key = { it.legacyId }) { entry(it) }
+            items(SettingsCategory.shown, key = { it.legacyId }) { entry(it) }
         }
     }
 }

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B2B STREAMVAULT: panel sign-in and managed sources. -->
+<resources>
+    <string name="b2b_sign_in_hint">使用服務供應商提供的資料登入</string>
+    <string name="b2b_username">使用者名稱</string>
+    <string name="b2b_password">密碼</string>
+    <string name="b2b_sign_in">登入</string>
+    <string name="b2b_enter_details">請輸入使用者名稱和密碼。</string>
+    <string name="b2b_unreachable">無法連線到服務。請檢查網路後再試一次。</string>
+    <string name="b2b_sign_in_failed">登入失敗。請再試一次。</string>
+    <string name="b2b_setting_up">正在設定頻道…</string>
+    <string name="b2b_setup_failed">無法設定頻道。請檢查網路後再試一次。</string>
+    <string name="b2b_try_again">再試一次</string>
+    <string name="b2b_other_account">使用其他帳戶登入</string>
+    <string name="b2b_expired_title">訂閱已到期</string>
+    <string name="b2b_expired_message">您的訂閱已結束。請聯絡服務供應商續訂。</string>
+    <string name="b2b_blocked_title">裝置已遭封鎖</string>
+    <string name="b2b_blocked_message">此裝置已遭封鎖。請聯絡您的服務供應商。</string>
+</resources>

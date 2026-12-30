@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B2B STREAMVAULT: panel sign-in and managed sources. -->
+<resources>
+    <string name="settings_b2b_managed_title">يديره مزوّد الخدمة</string>
+    <string name="settings_b2b_managed_detail">تأتي قنواتك وأفلامك ومسلسلاتك وإضافاتك من مزوّد الخدمة وتُحدَّث تلقائيًا.</string>
+    <string name="settings_b2b_sign_out">تسجيل الخروج</string>
+</resources>

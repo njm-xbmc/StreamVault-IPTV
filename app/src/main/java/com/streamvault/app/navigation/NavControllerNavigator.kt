@@ -59,6 +59,7 @@ internal class NavControllerNavigator(
         if (navController.currentBackStackEntry?.lifecycle?.currentState?.isAtLeast(Lifecycle.State.RESUMED) != true) {
             return false
         }
+        if (destination.closedByPanel()) return false
         val rootDestinationId = if (options.popUpToRoot) rootDestinationId() else null
         navController.navigate(AppRouteCodec.encode(destination)) {
             apply(options, rootDestinationId)
@@ -119,6 +120,7 @@ internal class NavControllerNavigator(
 
     private fun navigateReplacingCurrent(destination: AppDestination): Boolean {
         if (!isResumed()) return false
+        if (destination.closedByPanel()) return false
         val currentDestinationId = navController.currentBackStackEntry?.destination?.id
         navController.navigate(AppRouteCodec.encode(destination)) {
             launchSingleTop = true
@@ -166,4 +168,14 @@ internal class NavControllerNavigator(
             }
         }
     }
+}
+
+
+/**
+ * B2B STREAMVAULT: sources and add-ons come only from the provider's panel, so the screens that add, edit or show
+ * them (provider setup, single stream, add-ons, plugins) don't open.
+ */
+internal fun AppDestination.closedByPanel(): Boolean = com.streamvault.domain.b2b.B2BManaged.locked && when (this) {
+    is AppDestination.ProviderSetup, is AppDestination.SingleStream, AppDestination.Addons, AppDestination.Plugins -> true
+    else -> false
 }

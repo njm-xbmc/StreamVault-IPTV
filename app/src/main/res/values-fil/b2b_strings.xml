@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B2B STREAMVAULT: panel sign-in and managed sources. -->
+<resources>
+    <string name="b2b_sign_in_hint">Mag-sign in gamit ang detalye mula sa iyong provider</string>
+    <string name="b2b_username">Username</string>
+    <string name="b2b_password">Password</string>
+    <string name="b2b_sign_in">Mag-sign in</string>
+    <string name="b2b_enter_details">Ilagay ang username at password.</string>
+    <string name="b2b_unreachable">Hindi maabot ang serbisyo. Tingnan ang internet at subukang muli.</string>
+    <string name="b2b_sign_in_failed">Nabigo ang pag-sign in. Subukang muli.</string>
+    <string name="b2b_setting_up">Inihahanda ang iyong mga channel…</string>
+    <string name="b2b_setup_failed">Hindi maihanda ang iyong mga channel. Tingnan ang internet at subukang muli.</string>
+    <string name="b2b_try_again">Subukang muli</string>
+    <string name="b2b_other_account">Mag-sign in gamit ang ibang account</string>
+    <string name="b2b_expired_title">Nag-expire ang subscription</string>
+    <string name="b2b_expired_message">Natapos na ang iyong subscription. Kontakin ang iyong provider para mag-renew.</string>
+    <string name="b2b_blocked_title">Naka-block ang device</string>
+    <string name="b2b_blocked_message">Na-block ang device na ito. Kontakin ang iyong provider.</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B2B STREAMVAULT: panel sign-in and managed sources. -->
+<resources>
+    <string name="b2b_sign_in_hint">プロバイダーから提供された情報でサインイン</string>
+    <string name="b2b_username">ユーザー名</string>
+    <string name="b2b_password">パスワード</string>
+    <string name="b2b_sign_in">サインイン</string>
+    <string name="b2b_enter_details">ユーザー名とパスワードを入力してください。</string>
+    <string name="b2b_unreachable">サービスに接続できません。インターネットを確認して再試行してください。</string>
+    <string name="b2b_sign_in_failed">サインインに失敗しました。再試行してください。</string>
+    <string name="b2b_setting_up">チャンネルを設定中…</string>
+    <string name="b2b_setup_failed">チャンネルを設定できませんでした。インターネットを確認して再試行してください。</string>
+    <string name="b2b_try_again">再試行</string>
+    <string name="b2b_other_account">別のアカウントでサインイン</string>
+    <string name="b2b_expired_title">サブスクリプションの期限切れ</string>
+    <string name="b2b_expired_message">サブスクリプションが終了しました。更新するにはプロバイダーにお問い合わせください。</string>
+    <string name="b2b_blocked_title">デバイスがブロックされました</string>
+    <string name="b2b_blocked_message">このデバイスはブロックされています。プロバイダーにお問い合わせください。</string>
+</resources>

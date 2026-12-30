@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B2B STREAMVAULT: panel sign-in and managed sources. -->
+<resources>
+    <string name="settings_b2b_managed_title">プロバイダーが管理</string>
+    <string name="settings_b2b_managed_detail">チャンネル、映画、シリーズ、アドオンはプロバイダーから提供され、自動で更新されます。</string>
+    <string name="settings_b2b_sign_out">サインアウト</string>
+</resources>

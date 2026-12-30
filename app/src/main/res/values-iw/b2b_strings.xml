@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B2B STREAMVAULT: panel sign-in and managed sources. -->
+<resources>
+    <string name="b2b_sign_in_hint">התחבר עם הפרטים מהספק שלך</string>
+    <string name="b2b_username">שם משתמש</string>
+    <string name="b2b_password">סיסמה</string>
+    <string name="b2b_sign_in">התחברות</string>
+    <string name="b2b_enter_details">הזן שם משתמש וסיסמה.</string>
+    <string name="b2b_unreachable">לא ניתן להגיע לשירות. בדוק את האינטרנט ונסה שוב.</string>
+    <string name="b2b_sign_in_failed">ההתחברות נכשלה. נסה שוב.</string>
+    <string name="b2b_setting_up">מגדיר את הערוצים שלך…</string>
+    <string name="b2b_setup_failed">לא ניתן היה להגדיר את הערוצים. בדוק את האינטרנט ונסה שוב.</string>
+    <string name="b2b_try_again">נסה שוב</string>
+    <string name="b2b_other_account">התחבר עם חשבון אחר</string>
+    <string name="b2b_expired_title">המנוי פג</string>
+    <string name="b2b_expired_message">המנוי שלך הסתיים. פנה לספק כדי לחדש.</string>
+    <string name="b2b_blocked_title">המכשיר נחסם</string>
+    <string name="b2b_blocked_message">מכשיר זה נחסם. פנה לספק שלך.</string>
+</resources>

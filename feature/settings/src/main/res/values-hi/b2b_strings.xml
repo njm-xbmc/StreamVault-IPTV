@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B2B STREAMVAULT: panel sign-in and managed sources. -->
+<resources>
+    <string name="settings_b2b_managed_title">आपके प्रदाता द्वारा प्रबंधित</string>
+    <string name="settings_b2b_managed_detail">आपके चैनल, फ़िल्में, सीरीज़ और ऐड-ऑन आपके प्रदाता से आते हैं और अपने आप अपडेट रहते हैं।</string>
+    <string name="settings_b2b_sign_out">साइन आउट</string>
+</resources>

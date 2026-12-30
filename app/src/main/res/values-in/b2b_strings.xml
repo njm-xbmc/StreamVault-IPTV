@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B2B STREAMVAULT: panel sign-in and managed sources. -->
+<resources>
+    <string name="b2b_sign_in_hint">Masuk dengan detail dari penyedia Anda</string>
+    <string name="b2b_username">Nama pengguna</string>
+    <string name="b2b_password">Kata sandi</string>
+    <string name="b2b_sign_in">Masuk</string>
+    <string name="b2b_enter_details">Masukkan nama pengguna dan kata sandi.</string>
+    <string name="b2b_unreachable">Layanan tidak dapat dijangkau. Periksa internet lalu coba lagi.</string>
+    <string name="b2b_sign_in_failed">Gagal masuk. Coba lagi.</string>
+    <string name="b2b_setting_up">Menyiapkan saluran Anda…</string>
+    <string name="b2b_setup_failed">Saluran Anda tidak dapat disiapkan. Periksa internet lalu coba lagi.</string>
+    <string name="b2b_try_again">Coba lagi</string>
+    <string name="b2b_other_account">Masuk dengan akun lain</string>
+    <string name="b2b_expired_title">Langganan berakhir</string>
+    <string name="b2b_expired_message">Langganan Anda telah berakhir. Hubungi penyedia untuk memperpanjang.</string>
+    <string name="b2b_blocked_title">Perangkat diblokir</string>
+    <string name="b2b_blocked_message">Perangkat ini telah diblokir. Hubungi penyedia Anda.</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B2B STREAMVAULT: panel sign-in and managed sources. -->
+<resources>
+    <string name="b2b_sign_in_hint">Log masuk dengan butiran daripada pembekal anda</string>
+    <string name="b2b_username">Nama pengguna</string>
+    <string name="b2b_password">Kata laluan</string>
+    <string name="b2b_sign_in">Log masuk</string>
+    <string name="b2b_enter_details">Masukkan nama pengguna dan kata laluan.</string>
+    <string name="b2b_unreachable">Perkhidmatan tidak dapat dicapai. Semak internet dan cuba lagi.</string>
+    <string name="b2b_sign_in_failed">Log masuk gagal. Cuba lagi.</string>
+    <string name="b2b_setting_up">Menyediakan saluran anda…</string>
+    <string name="b2b_setup_failed">Saluran anda tidak dapat disediakan. Semak internet dan cuba lagi.</string>
+    <string name="b2b_try_again">Cuba lagi</string>
+    <string name="b2b_other_account">Log masuk dengan akaun lain</string>
+    <string name="b2b_expired_title">Langganan tamat</string>
+    <string name="b2b_expired_message">Langganan anda telah tamat. Hubungi pembekal untuk memperbaharui.</string>
+    <string name="b2b_blocked_title">Peranti disekat</string>
+    <string name="b2b_blocked_message">Peranti ini telah disekat. Hubungi pembekal anda.</string>
+</resources>

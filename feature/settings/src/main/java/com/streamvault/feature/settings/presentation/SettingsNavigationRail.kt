@@ -69,7 +69,7 @@ internal fun rememberRailListState(
 ): LazyListState {
     val listState = rememberLazyListState()
     suspend fun scrollSelectedIntoView() {
-        val index = SettingsCategory.entries.indexOfFirst { it.legacyId == selectedCategory } + headerItemCount
+        val index = SettingsCategory.shown.indexOfFirst { it.legacyId == selectedCategory } + headerItemCount
         snapshotFlow { listState.layoutInfo.visibleItemsInfo.isNotEmpty() }.first { it }
         if (listState.layoutInfo.visibleItemsInfo.none { it.index == index }) {
             listState.scrollToItem((index - ENTRIES_ABOVE_SELECTED_ON_ENTRY).coerceAtLeast(0))
@@ -155,7 +155,7 @@ public fun SettingsNavigationRail(
                 contentPadding = PaddingValues(top = SettingsDesignTokens.space12, bottom = SettingsDesignTokens.space24),
                 verticalArrangement = Arrangement.spacedBy(SettingsDesignTokens.space4),
             ) {
-                items(SettingsCategory.entries, key = { it.legacyId }) { entry(it) }
+                items(SettingsCategory.shown, key = { it.legacyId }) { entry(it) }
             }
         }
     } else if (currentAppLayout().isPhone) {
@@ -206,7 +206,7 @@ public fun SettingsNavigationRail(
                     }
                 }
             }
-            items(SettingsCategory.entries, key = { it.legacyId }) { entry(it) }
+            items(SettingsCategory.shown, key = { it.legacyId }) { entry(it) }
         }
     }
 }

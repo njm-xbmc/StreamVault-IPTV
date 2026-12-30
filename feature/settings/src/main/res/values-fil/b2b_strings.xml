@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B2B STREAMVAULT: panel sign-in and managed sources. -->
+<resources>
+    <string name="settings_b2b_managed_title">Pinamamahalaan ng iyong provider</string>
+    <string name="settings_b2b_managed_detail">Ang iyong mga channel, pelikula, serye at add-on ay mula sa iyong provider at awtomatikong naa-update.</string>
+    <string name="settings_b2b_sign_out">Mag-sign out</string>
+</resources>

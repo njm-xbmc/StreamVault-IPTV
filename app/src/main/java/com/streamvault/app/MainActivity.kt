@@ -151,6 +151,10 @@ class MainActivity : ComponentActivity(), CatalogPlatformHost {
     @Inject
     lateinit var castManager: CastManager
 
+    /** B2B STREAMVAULT: puts the panel's sources and add-ons into the app. */
+    @Inject
+    lateinit var b2bSync: com.streamvault.app.b2b.B2BSync
+
     @Inject
     lateinit var databaseStartupCoordinator: DatabaseStartupCoordinator
 
@@ -372,14 +376,17 @@ class MainActivity : ComponentActivity(), CatalogPlatformHost {
                             onShareReport = ::shareLatestFailureReport
                         )
                         DatabaseStartupState.Ready -> {
-                            AppNavigation(
-                                coordinator = appNavigationCoordinator,
-                                settingsPlatformHost = settingsPlatformHost,
-                                catalogPlatformHost = this@MainActivity,
-                                onCloseApp = ::closeApp,
-                                showCloseButton = showCloseButton,
-                                onImmersiveRouteChanged = ::setTouchImmersive
-                            )
+                            // B2B STREAMVAULT: the panel's sign-in (and first set-up) comes before the app.
+                            com.streamvault.app.b2b.B2BGate(b2bSync) {
+                                AppNavigation(
+                                    coordinator = appNavigationCoordinator,
+                                    settingsPlatformHost = settingsPlatformHost,
+                                    catalogPlatformHost = this@MainActivity,
+                                    onCloseApp = ::closeApp,
+                                    showCloseButton = showCloseButton,
+                                    onImmersiveRouteChanged = ::setTouchImmersive
+                                )
+                            }
                             LaunchedEffect(Unit) {
                                 dispatchPendingExternalNavigationRequests()
                                 window.decorView.doOnPreDraw {
@@ -437,6 +444,8 @@ class MainActivity : ComponentActivity(), CatalogPlatformHost {
 
     override fun onResume() {
         super.onResume()
+        // B2B STREAMVAULT: the panel's current sources, or whether the line has ended (at most every 10 minutes).
+        com.streamvault.app.b2b.B2B.checkSoon()
         applyImmersiveSystemUi()
         appStartupCoordinator.onAppForegrounded()
         lifecycleScope.launch { appVisibleBackgroundWork.resetDataSyncAllowance() }

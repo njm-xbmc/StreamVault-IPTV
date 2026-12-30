@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B2B STREAMVAULT: panel sign-in and managed sources. -->
+<resources>
+    <string name="settings_b2b_managed_title">مدیریت‌شده توسط ارائه‌دهنده</string>
+    <string name="settings_b2b_managed_detail">کانال‌ها، فیلم‌ها، سریال‌ها و افزونه‌ها از ارائه‌دهنده شما می‌آیند و خودکار به‌روز می‌شوند.</string>
+    <string name="settings_b2b_sign_out">خروج</string>
+</resources>

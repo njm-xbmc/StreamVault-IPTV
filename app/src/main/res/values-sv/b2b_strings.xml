@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B2B STREAMVAULT: panel sign-in and managed sources. -->
+<resources>
+    <string name="b2b_sign_in_hint">Logga in med uppgifterna från din leverantör</string>
+    <string name="b2b_username">Användarnamn</string>
+    <string name="b2b_password">Lösenord</string>
+    <string name="b2b_sign_in">Logga in</string>
+    <string name="b2b_enter_details">Ange användarnamn och lösenord.</string>
+    <string name="b2b_unreachable">Tjänsten gick inte att nå. Kontrollera internet och försök igen.</string>
+    <string name="b2b_sign_in_failed">Inloggningen misslyckades. Försök igen.</string>
+    <string name="b2b_setting_up">Dina kanaler ställs in…</string>
+    <string name="b2b_setup_failed">Dina kanaler kunde inte ställas in. Kontrollera internet och försök igen.</string>
+    <string name="b2b_try_again">Försök igen</string>
+    <string name="b2b_other_account">Logga in med ett annat konto</string>
+    <string name="b2b_expired_title">Prenumerationen har gått ut</string>
+    <string name="b2b_expired_message">Din prenumeration har upphört. Kontakta din leverantör för att förnya.</string>
+    <string name="b2b_blocked_title">Enheten är blockerad</string>
+    <string name="b2b_blocked_message">Den här enheten har blockerats. Kontakta din leverantör.</string>
+</resources>

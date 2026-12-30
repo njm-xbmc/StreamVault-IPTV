@@ -19,6 +19,13 @@ enum class SettingsCategory(val legacyId: Int, val title: Int, val description: 
 
     val pages: List<SettingsPage> get() = SettingsPage.entries.filter { it.categoryId == legacyId }
     companion object {
+        /**
+         * The categories listed. B2B STREAMVAULT leaves out Backup: a backup would carry the provider's
+         * sources and logins off the device.
+         */
+        val shown: List<SettingsCategory>
+            get() = if (com.streamvault.domain.b2b.B2BManaged.locked) entries.filterNot { it == BACKUP } else entries
+
         fun fromId(id: Int): SettingsCategory = entries.firstOrNull { it.legacyId == id } ?: SOURCES
     }
 }

@@ -85,11 +85,12 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.streamvault.app"
+        // B2B STREAMVAULT: its own app (installs beside StreamVault). CI gives the version (1.0.<build>).
+        applicationId = "b2b.streamvault.tv"
         minSdk = 25
         targetSdk = 36
-        versionCode = 32
-        versionName = "1.3.0"
+        versionCode = providers.gradleProperty("appCode").orNull?.toIntOrNull() ?: 32
+        versionName = providers.gradleProperty("appVersion").orNull ?: "1.3.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "TRAKT_CLIENT_ID", buildStringLiteral(traktClientId))
         buildConfigField("String", "TRAKT_REDIRECT_URI", buildStringLiteral(traktRedirectUri))

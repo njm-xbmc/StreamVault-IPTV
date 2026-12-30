@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B2B STREAMVAULT: panel sign-in and managed sources. -->
+<resources>
+    <string name="b2b_sign_in_hint">Conectează-te cu datele de la furnizorul tău</string>
+    <string name="b2b_username">Nume de utilizator</string>
+    <string name="b2b_password">Parolă</string>
+    <string name="b2b_sign_in">Conectare</string>
+    <string name="b2b_enter_details">Introdu numele de utilizator și parola.</string>
+    <string name="b2b_unreachable">Serviciul nu poate fi accesat. Verifică internetul și încearcă din nou.</string>
+    <string name="b2b_sign_in_failed">Conectarea a eșuat. Încearcă din nou.</string>
+    <string name="b2b_setting_up">Se configurează canalele…</string>
+    <string name="b2b_setup_failed">Canalele nu au putut fi configurate. Verifică internetul și încearcă din nou.</string>
+    <string name="b2b_try_again">Încearcă din nou</string>
+    <string name="b2b_other_account">Conectează-te cu alt cont</string>
+    <string name="b2b_expired_title">Abonament expirat</string>
+    <string name="b2b_expired_message">Abonamentul tău s-a încheiat. Contactează furnizorul pentru reînnoire.</string>
+    <string name="b2b_blocked_title">Dispozitiv blocat</string>
+    <string name="b2b_blocked_message">Acest dispozitiv a fost blocat. Contactează furnizorul.</string>
+</resources>

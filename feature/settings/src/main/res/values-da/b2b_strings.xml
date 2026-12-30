@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B2B STREAMVAULT: panel sign-in and managed sources. -->
+<resources>
+    <string name="settings_b2b_managed_title">Administreres af din udbyder</string>
+    <string name="settings_b2b_managed_detail">Dine kanaler, film, serier og tilføjelser kommer fra din udbyder og opdateres automatisk.</string>
+    <string name="settings_b2b_sign_out">Log ud</string>
+</resources>

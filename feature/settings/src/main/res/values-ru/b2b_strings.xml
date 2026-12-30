@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B2B STREAMVAULT: panel sign-in and managed sources. -->
+<resources>
+    <string name="settings_b2b_managed_title">Управляется вашим провайдером</string>
+    <string name="settings_b2b_managed_detail">Каналы, фильмы, сериалы и дополнения предоставляет ваш провайдер, и они обновляются автоматически.</string>
+    <string name="settings_b2b_sign_out">Выйти</string>
+</resources>

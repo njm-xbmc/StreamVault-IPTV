@@ -1,0 +1,63 @@
+# B2B STREAMVAULT (based on StreamVault by David Nashash): builds the unsigned release APK on every push to b2b and
+# puts it on the "b2b-build" release. It's signed outside GitHub with the B2B key (the panel's address and key are
+# added then), so neither is ever in this repository or its builds.
+name: B2B STREAMVAULT build
+
+on:
+  push:
+    branches: [b2b]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: b2b-android
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup || true
+
+      - name: Build APK
+        shell: bash
+        run: |
+          chmod +x gradlew
+          N=${{ github.run_number }}
+          echo "N=$N" >> "$GITHUB_ENV"
+          set -o pipefail
+          ./gradlew --console=plain --no-daemon :app:assembleRelease \
+            -PappVersion=1.0.$N -PappCode=$((10000 + N)) 2>&1 | tee build.log
+
+      - name: Keep the build log on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          grep -E "^e: |error:|FAILURE|What went wrong" -A3 build.log | head -80 | sed 's/^/::error::/' || true
+          gh release view b2b-build >/dev/null 2>&1 || gh release create b2b-build --prerelease --title "B2B STREAMVAULT build (unsigned)" --notes "Unsigned CI build of the b2b branch. Based on StreamVault by David Nashash (Davidona): https://github.com/Davidona/StreamVault-IPTV" --target "$GITHUB_SHA"
+          tail -600 build.log > build-failed.log
+          gh release upload b2b-build build-failed.log --clobber || true
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          APK=$(ls app/build/outputs/apk/release/*.apk | head -1)
+          cp "$APK" B2B_STREAMVAULT_unsigned.apk
+          gh release view b2b-build >/dev/null 2>&1 || gh release create b2b-build --prerelease --title "B2B STREAMVAULT build (unsigned)" --notes "Unsigned CI build of the b2b branch. Based on StreamVault by David Nashash (Davidona): https://github.com/Davidona/StreamVault-IPTV" --target "$GITHUB_SHA"
+          gh release upload b2b-build B2B_STREAMVAULT_unsigned.apk --clobber
+          printf 'version 1.0.%s\ncommit %s\n' "$N" "$GITHUB_SHA" > build-info.txt
+          gh release upload b2b-build build-info.txt --clobber

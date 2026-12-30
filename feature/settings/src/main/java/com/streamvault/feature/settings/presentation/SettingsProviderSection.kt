@@ -62,6 +62,11 @@ public fun LazyListScope.providerSection(
     targetItemId: String? = null,
     targetFocusModifier: Modifier = Modifier,
 ) {
+    // B2B STREAMVAULT: the sources come from the provider's panel; none are shown, added or changed here.
+    if (com.streamvault.domain.b2b.B2BManaged.locked) {
+        item { B2BManagedSourcesCard(modifier = targetFocusModifier) }
+        return
+    }
     item {
         Row(
             modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp),

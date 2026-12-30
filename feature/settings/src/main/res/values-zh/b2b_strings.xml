@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B2B STREAMVAULT: panel sign-in and managed sources. -->
+<resources>
+    <string name="settings_b2b_managed_title">由服务提供商管理</string>
+    <string name="settings_b2b_managed_detail">您的频道、电影、剧集和插件由服务提供商提供，并会自动更新。</string>
+    <string name="settings_b2b_sign_out">退出登录</string>
+</resources>

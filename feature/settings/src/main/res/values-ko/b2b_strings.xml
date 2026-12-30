@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B2B STREAMVAULT: panel sign-in and managed sources. -->
+<resources>
+    <string name="settings_b2b_managed_title">제공업체가 관리함</string>
+    <string name="settings_b2b_managed_detail">채널, 영화, 시리즈, 애드온은 제공업체에서 제공되며 자동으로 업데이트됩니다.</string>
+    <string name="settings_b2b_sign_out">로그아웃</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B2B STREAMVAULT: panel sign-in and managed sources. -->
+<resources>
+    <string name="b2b_sign_in_hint">Влезте с данните от вашия доставчик</string>
+    <string name="b2b_username">Потребителско име</string>
+    <string name="b2b_password">Парола</string>
+    <string name="b2b_sign_in">Вход</string>
+    <string name="b2b_enter_details">Въведете потребителско име и парола.</string>
+    <string name="b2b_unreachable">Услугата е недостъпна. Проверете интернета и опитайте отново.</string>
+    <string name="b2b_sign_in_failed">Входът не бе успешен. Опитайте отново.</string>
+    <string name="b2b_setting_up">Настройване на каналите…</string>
+    <string name="b2b_setup_failed">Каналите не можаха да бъдат настроени. Проверете интернета и опитайте отново.</string>
+    <string name="b2b_try_again">Опитайте отново</string>
+    <string name="b2b_other_account">Вход с друг акаунт</string>
+    <string name="b2b_expired_title">Абонаментът е изтекъл</string>
+    <string name="b2b_expired_message">Абонаментът ви е изтекъл. Свържете се с доставчика си за подновяване.</string>
+    <string name="b2b_blocked_title">Устройството е блокирано</string>
+    <string name="b2b_blocked_message">Това устройство е блокирано. Свържете се с доставчика си.</string>
+</resources>

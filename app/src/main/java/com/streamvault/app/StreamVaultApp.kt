@@ -85,6 +85,8 @@ class StreamVaultApp : Application(), SingletonImageLoader.Factory {
 
     override fun onCreate() {
         super.onCreate()
+        // B2B STREAMVAULT: the panel sign-in (sets the source lock before anything asks for it).
+        com.streamvault.app.b2b.B2B.init(this)
         CrashReportStore.install(this)
         com.streamvault.core.ui.time.UiTimeFormatEnvironment.install(this)
         ProviderUrlProtocolResolver.configureDns(universalPrivateDnsResolver)

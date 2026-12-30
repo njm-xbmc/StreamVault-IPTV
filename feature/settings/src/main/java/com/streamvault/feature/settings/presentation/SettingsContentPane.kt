@@ -478,7 +478,7 @@ public fun SettingsContentPane(
                             targetItemId = activeSearchTarget?.itemId,
                             targetFocusModifier = searchTargetModifier,
                         )
-                    } else if (dialogState.selectedCategory == 5) {
+                    } else if (dialogState.selectedCategory == 5 && !com.streamvault.domain.b2b.B2BManaged.locked) {
                         if (page == SettingsPage.LOCAL_BACKUP) settingsBackupSection(
                             uiState = uiState,
                             viewModel = viewModel,

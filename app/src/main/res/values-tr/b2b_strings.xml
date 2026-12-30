@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B2B STREAMVAULT: panel sign-in and managed sources. -->
+<resources>
+    <string name="b2b_sign_in_hint">Sağlayıcınızın verdiği bilgilerle oturum açın</string>
+    <string name="b2b_username">Kullanıcı adı</string>
+    <string name="b2b_password">Şifre</string>
+    <string name="b2b_sign_in">Oturum aç</string>
+    <string name="b2b_enter_details">Kullanıcı adını ve şifreyi girin.</string>
+    <string name="b2b_unreachable">Hizmete ulaşılamadı. İnterneti kontrol edip tekrar deneyin.</string>
+    <string name="b2b_sign_in_failed">Oturum açılamadı. Tekrar deneyin.</string>
+    <string name="b2b_setting_up">Kanallarınız ayarlanıyor…</string>
+    <string name="b2b_setup_failed">Kanallarınız ayarlanamadı. İnterneti kontrol edip tekrar deneyin.</string>
+    <string name="b2b_try_again">Tekrar dene</string>
+    <string name="b2b_other_account">Başka bir hesapla oturum aç</string>
+    <string name="b2b_expired_title">Abonelik sona erdi</string>
+    <string name="b2b_expired_message">Aboneliğiniz sona erdi. Yenilemek için sağlayıcınızla iletişime geçin.</string>
+    <string name="b2b_blocked_title">Cihaz engellendi</string>
+    <string name="b2b_blocked_message">Bu cihaz engellendi. Sağlayıcınızla iletişime geçin.</string>
+</resources>

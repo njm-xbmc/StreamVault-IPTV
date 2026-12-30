@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B2B STREAMVAULT: panel sign-in and managed sources. -->
+<resources>
+    <string name="b2b_sign_in_hint">Đăng nhập bằng thông tin từ nhà cung cấp của bạn</string>
+    <string name="b2b_username">Tên người dùng</string>
+    <string name="b2b_password">Mật khẩu</string>
+    <string name="b2b_sign_in">Đăng nhập</string>
+    <string name="b2b_enter_details">Nhập tên người dùng và mật khẩu.</string>
+    <string name="b2b_unreachable">Không kết nối được dịch vụ. Kiểm tra internet rồi thử lại.</string>
+    <string name="b2b_sign_in_failed">Đăng nhập thất bại. Hãy thử lại.</string>
+    <string name="b2b_setting_up">Đang thiết lập kênh của bạn…</string>
+    <string name="b2b_setup_failed">Không thể thiết lập kênh. Kiểm tra internet rồi thử lại.</string>
+    <string name="b2b_try_again">Thử lại</string>
+    <string name="b2b_other_account">Đăng nhập bằng tài khoản khác</string>
+    <string name="b2b_expired_title">Gói đăng ký đã hết hạn</string>
+    <string name="b2b_expired_message">Gói đăng ký của bạn đã kết thúc. Liên hệ nhà cung cấp để gia hạn.</string>
+    <string name="b2b_blocked_title">Thiết bị bị chặn</string>
+    <string name="b2b_blocked_message">Thiết bị này đã bị chặn. Liên hệ nhà cung cấp của bạn.</string>
+</resources>

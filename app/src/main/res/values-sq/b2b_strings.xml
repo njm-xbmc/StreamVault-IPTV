@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B2B STREAMVAULT: panel sign-in and managed sources. -->
+<resources>
+    <string name="b2b_sign_in_hint">Hyni me të dhënat nga ofruesi juaj</string>
+    <string name="b2b_username">Emri i përdoruesit</string>
+    <string name="b2b_password">Fjalëkalimi</string>
+    <string name="b2b_sign_in">Hyr</string>
+    <string name="b2b_enter_details">Vendosni emrin e përdoruesit dhe fjalëkalimin.</string>
+    <string name="b2b_unreachable">Shërbimi nuk u arrit. Kontrolloni internetin dhe provoni sërish.</string>
+    <string name="b2b_sign_in_failed">Hyrja dështoi. Provoni sërish.</string>
+    <string name="b2b_setting_up">Po konfigurohen kanalet…</string>
+    <string name="b2b_setup_failed">Kanalet nuk u konfiguruan. Kontrolloni internetin dhe provoni sërish.</string>
+    <string name="b2b_try_again">Provo sërish</string>
+    <string name="b2b_other_account">Hyr me një llogari tjetër</string>
+    <string name="b2b_expired_title">Abonimi skadoi</string>
+    <string name="b2b_expired_message">Abonimi juaj ka mbaruar. Kontaktoni ofruesin për ta rinovuar.</string>
+    <string name="b2b_blocked_title">Pajisja u bllokua</string>
+    <string name="b2b_blocked_message">Kjo pajisje është bllokuar. Kontaktoni ofruesin tuaj.</string>
+</resources>

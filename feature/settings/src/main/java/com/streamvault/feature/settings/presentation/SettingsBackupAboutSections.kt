@@ -617,6 +617,8 @@ public fun LazyListScope.settingsAboutSection(
 
     if (page == null || page == SettingsPage.APP_INFO) item {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            // B2B STREAMVAULT: the credit, GitHub repository and Ko-fi links below stay, as StreamVault's licence asks.
+            SettingsRow(label = stringResource(R.string.settings_b2b_credit), value = "")
             SettingsRow(
                 label = stringResource(R.string.settings_build),
                 value = stringResource(

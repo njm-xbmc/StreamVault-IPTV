@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B2B STREAMVAULT: panel sign-in and managed sources. -->
+<resources>
+    <string name="b2b_sign_in_hint">Log ind med oplysningerne fra din udbyder</string>
+    <string name="b2b_username">Brugernavn</string>
+    <string name="b2b_password">Adgangskode</string>
+    <string name="b2b_sign_in">Log ind</string>
+    <string name="b2b_enter_details">Indtast brugernavn og adgangskode.</string>
+    <string name="b2b_unreachable">Tjenesten kunne ikke nås. Tjek internettet, og prøv igen.</string>
+    <string name="b2b_sign_in_failed">Login mislykkedes. Prøv igen.</string>
+    <string name="b2b_setting_up">Opsætter dine kanaler…</string>
+    <string name="b2b_setup_failed">Dine kanaler kunne ikke sættes op. Tjek internettet, og prøv igen.</string>
+    <string name="b2b_try_again">Prøv igen</string>
+    <string name="b2b_other_account">Log ind med en anden konto</string>
+    <string name="b2b_expired_title">Abonnement udløbet</string>
+    <string name="b2b_expired_message">Dit abonnement er udløbet. Kontakt din udbyder for at forny.</string>
+    <string name="b2b_blocked_title">Enhed blokeret</string>
+    <string name="b2b_blocked_message">Denne enhed er blokeret. Kontakt din udbyder.</string>
+</resources>

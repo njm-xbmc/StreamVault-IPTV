@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B2B STREAMVAULT: panel sign-in and managed sources. -->
+<resources>
+    <string name="b2b_sign_in_hint">Zaloguj się danymi od swojego dostawcy</string>
+    <string name="b2b_username">Nazwa użytkownika</string>
+    <string name="b2b_password">Hasło</string>
+    <string name="b2b_sign_in">Zaloguj</string>
+    <string name="b2b_enter_details">Wpisz nazwę użytkownika i hasło.</string>
+    <string name="b2b_unreachable">Nie udało się połączyć z usługą. Sprawdź internet i spróbuj ponownie.</string>
+    <string name="b2b_sign_in_failed">Logowanie nie powiodło się. Spróbuj ponownie.</string>
+    <string name="b2b_setting_up">Konfigurowanie kanałów…</string>
+    <string name="b2b_setup_failed">Nie udało się skonfigurować kanałów. Sprawdź internet i spróbuj ponownie.</string>
+    <string name="b2b_try_again">Spróbuj ponownie</string>
+    <string name="b2b_other_account">Zaloguj się innym kontem</string>
+    <string name="b2b_expired_title">Subskrypcja wygasła</string>
+    <string name="b2b_expired_message">Twoja subskrypcja wygasła. Skontaktuj się z dostawcą, aby ją odnowić.</string>
+    <string name="b2b_blocked_title">Urządzenie zablokowane</string>
+    <string name="b2b_blocked_message">To urządzenie zostało zablokowane. Skontaktuj się z dostawcą.</string>
+</resources>

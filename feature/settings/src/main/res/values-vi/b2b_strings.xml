@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B2B STREAMVAULT: panel sign-in and managed sources. -->
+<resources>
+    <string name="settings_b2b_managed_title">Do nhà cung cấp quản lý</string>
+    <string name="settings_b2b_managed_detail">Kênh, phim, loạt phim và tiện ích bổ sung đến từ nhà cung cấp của bạn và tự động cập nhật.</string>
+    <string name="settings_b2b_sign_out">Đăng xuất</string>
+</resources>

@@ -1,3 +1,8 @@
+> **B2B STREAMVAULT** (branch `b2b`) is based on StreamVault by David Nashash (Davidona) —
+> original repository: https://github.com/Davidona/StreamVault-IPTV · support the developer: https://ko-fi.com/davidona.
+> It is a modified version that signs in to a provider's panel for its sources. It is not the original StreamVault,
+> and is used with the developer's permission under the StreamVault licence (see [LICENSE](LICENSE)).
+
 # StreamVault
 
 <p align="center">

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B2B STREAMVAULT: panel sign-in and managed sources. -->
+<resources>
+    <string name="settings_b2b_managed_title">A szolgáltatód kezeli</string>
+    <string name="settings_b2b_managed_detail">A csatornák, filmek, sorozatok és kiegészítők a szolgáltatódtól érkeznek, és automatikusan frissülnek.</string>
+    <string name="settings_b2b_sign_out">Kijelentkezés</string>
+</resources>

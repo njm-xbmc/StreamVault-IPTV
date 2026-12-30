@@ -44,8 +44,10 @@ class GitHubReleaseChecker @Inject constructor(
     suspend fun fetchLatestRelease(): Result<GitHubReleaseInfo> = withContext(Dispatchers.IO) {
         try {
             val updateChannel = AppUpdateChannel.fromCurrentBuild()
+            // B2B STREAMVAULT: updates come from the panel's App Update page (a list in GitHub's format).
+            val panelReleases = com.streamvault.app.b2b.B2B.releasesUrl.takeIf { com.streamvault.app.b2b.B2B.enabled }
             val request = Request.Builder()
-                .url(updateChannel.releaseApiUrl)
+                .url(panelReleases ?: updateChannel.releaseApiUrl)
                 .header("Accept", "application/vnd.github+json")
                 .header("User-Agent", "StreamVault-Update-Checker")
                 .build()
@@ -65,7 +67,7 @@ class GitHubReleaseChecker @Inject constructor(
                     return@withContext Result.error(context.getString(R.string.update_check_invalid_response))
                 }
 
-                val json = selectReleaseJson(body, updateChannel)
+                val json = (if (panelReleases != null) org.json.JSONArray(body).optJSONObject(0) else selectReleaseJson(body, updateChannel))
                     ?: return@withContext Result.error(
                         if (updateChannel == AppUpdateChannel.Beta) {
                             context.getString(R.string.update_check_invalid_response)
@@ -80,11 +82,13 @@ class GitHubReleaseChecker @Inject constructor(
 
                 val notes = json.optString("body").trim()
                 val assets = json.optJSONArray("assets")
-                val releaseUrl = json.optString("html_url").takeIf(::isHttpsUrl).orEmpty()
+                val downloadAsset = findApkAsset(assets, updateChannel)
+                // The panel's releases have no web page: the download is the page.
+                val releaseUrl = json.optString("html_url").takeIf(::isHttpsUrl)
+                    ?: downloadAsset?.downloadUrl?.takeIf { panelReleases != null }.orEmpty()
                 if (releaseUrl.isBlank()) {
                     return@withContext Result.error(context.getString(R.string.update_check_invalid_response))
                 }
-                val downloadAsset = findApkAsset(assets, updateChannel)
 
                 return@withContext Result.success(
                     GitHubReleaseInfo(

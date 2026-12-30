@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B2B STREAMVAULT: panel sign-in and managed sources. -->
+<resources>
+    <string name="b2b_sign_in_hint">Пријавите се подацима од свог провајдера</string>
+    <string name="b2b_username">Корисничко име</string>
+    <string name="b2b_password">Лозинка</string>
+    <string name="b2b_sign_in">Пријава</string>
+    <string name="b2b_enter_details">Унесите корисничко име и лозинку.</string>
+    <string name="b2b_unreachable">Услуга није доступна. Проверите интернет и покушајте поново.</string>
+    <string name="b2b_sign_in_failed">Пријава није успела. Покушајте поново.</string>
+    <string name="b2b_setting_up">Подешавање канала…</string>
+    <string name="b2b_setup_failed">Канали нису могли да се подесе. Проверите интернет и покушајте поново.</string>
+    <string name="b2b_try_again">Покушај поново</string>
+    <string name="b2b_other_account">Пријава другим налогом</string>
+    <string name="b2b_expired_title">Претплата је истекла</string>
+    <string name="b2b_expired_message">Ваша претплата је истекла. Обратите се провајдеру ради обнове.</string>
+    <string name="b2b_blocked_title">Уређај је блокиран</string>
+    <string name="b2b_blocked_message">Овај уређај је блокиран. Обратите се провајдеру.</string>
+</resources>

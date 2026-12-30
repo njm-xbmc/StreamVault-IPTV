@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B2B STREAMVAULT: panel sign-in and managed sources. -->
+<resources>
+    <string name="settings_b2b_managed_title">Spravuje váš poskytovatel</string>
+    <string name="settings_b2b_managed_detail">Kanály, filmy, seriály a doplňky dodává váš poskytovatel a aktualizují se automaticky.</string>
+    <string name="settings_b2b_sign_out">Odhlásit se</string>
+</resources>

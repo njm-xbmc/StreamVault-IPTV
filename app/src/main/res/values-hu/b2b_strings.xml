@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B2B STREAMVAULT: panel sign-in and managed sources. -->
+<resources>
+    <string name="b2b_sign_in_hint">Jelentkezz be a szolgáltatódtól kapott adatokkal</string>
+    <string name="b2b_username">Felhasználónév</string>
+    <string name="b2b_password">Jelszó</string>
+    <string name="b2b_sign_in">Bejelentkezés</string>
+    <string name="b2b_enter_details">Add meg a felhasználónevet és a jelszót.</string>
+    <string name="b2b_unreachable">A szolgáltatás nem érhető el. Ellenőrizd az internetet, és próbáld újra.</string>
+    <string name="b2b_sign_in_failed">A bejelentkezés sikertelen. Próbáld újra.</string>
+    <string name="b2b_setting_up">Csatornák beállítása…</string>
+    <string name="b2b_setup_failed">A csatornákat nem sikerült beállítani. Ellenőrizd az internetet, és próbáld újra.</string>
+    <string name="b2b_try_again">Újra</string>
+    <string name="b2b_other_account">Bejelentkezés másik fiókkal</string>
+    <string name="b2b_expired_title">Az előfizetés lejárt</string>
+    <string name="b2b_expired_message">Az előfizetésed lejárt. A megújításhoz fordulj a szolgáltatódhoz.</string>
+    <string name="b2b_blocked_title">Eszköz letiltva</string>
+    <string name="b2b_blocked_message">Ezt az eszközt letiltották. Fordulj a szolgáltatódhoz.</string>
+</resources>

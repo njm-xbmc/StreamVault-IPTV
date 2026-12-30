@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B2B STREAMVAULT: panel sign-in and managed sources. -->
+<resources>
+    <string name="settings_b2b_managed_title">Managed by your provider</string>
+    <string name="settings_b2b_managed_detail">Your channels, movies, series and add-ons come from your provider and stay up to date automatically.</string>
+    <string name="settings_b2b_sign_out">Sign out</string>
+    <string name="settings_b2b_credit" translatable="false">Based on StreamVault by David Nashash (Davidona)</string>
+</resources>

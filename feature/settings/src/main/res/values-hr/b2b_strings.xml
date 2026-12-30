@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B2B STREAMVAULT: panel sign-in and managed sources. -->
+<resources>
+    <string name="settings_b2b_managed_title">Upravlja vaš pružatelj usluge</string>
+    <string name="settings_b2b_managed_detail">Kanali, filmovi, serije i dodaci dolaze od vašeg pružatelja usluge i automatski se ažuriraju.</string>
+    <string name="settings_b2b_sign_out">Odjava</string>
+</resources>

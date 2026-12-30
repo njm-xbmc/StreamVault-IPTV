@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B2B STREAMVAULT: panel sign-in and managed sources. -->
+<resources>
+    <string name="b2b_sign_in_hint">Accedi con i dati del tuo fornitore</string>
+    <string name="b2b_username">Nome utente</string>
+    <string name="b2b_password">Password</string>
+    <string name="b2b_sign_in">Accedi</string>
+    <string name="b2b_enter_details">Inserisci nome utente e password.</string>
+    <string name="b2b_unreachable">Servizio non raggiungibile. Controlla internet e riprova.</string>
+    <string name="b2b_sign_in_failed">Accesso non riuscito. Riprova.</string>
+    <string name="b2b_setting_up">Configurazione dei canali…</string>
+    <string name="b2b_setup_failed">Non è stato possibile configurare i canali. Controlla internet e riprova.</string>
+    <string name="b2b_try_again">Riprova</string>
+    <string name="b2b_other_account">Accedi con un altro account</string>
+    <string name="b2b_expired_title">Abbonamento scaduto</string>
+    <string name="b2b_expired_message">Il tuo abbonamento è terminato. Contatta il fornitore per rinnovarlo.</string>
+    <string name="b2b_blocked_title">Dispositivo bloccato</string>
+    <string name="b2b_blocked_message">Questo dispositivo è stato bloccato. Contatta il fornitore.</string>
+</resources>
