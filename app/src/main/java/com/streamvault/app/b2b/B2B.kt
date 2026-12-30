@@ -75,6 +75,9 @@ object B2B {
         if (!enabled) return
         com.streamvault.domain.b2b.B2BManaged.locked = true
         com.streamvault.domain.b2b.B2BManaged.signOut = { signOut() }
+        // Set before the first screen: a line without movies/series opens the add-ons' ones (see B2BSync).
+        com.streamvault.domain.b2b.B2BManaged.addonVodOnly =
+            app.getSharedPreferences("b2b_sync", Context.MODE_PRIVATE).getBoolean("addon_vod_only", false)
         val u = prefs.getString("user", null)
         val p = prefs.getString("pass", null)
         if (u != null && p != null) {

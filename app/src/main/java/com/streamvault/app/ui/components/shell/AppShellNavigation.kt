@@ -149,7 +149,7 @@ internal fun buildDestinationItems(
             when (destination) {
                 AppTopLevelDestination.MOVIES,
                 AppTopLevelDestination.SERIES -> if (!insertedVod) {
-                    add(AppDestinationItem(Routes.VOD, R.string.nav_vod, Icons.Outlined.VideoLibrary, Icons.Filled.VideoLibrary))
+                    add(AppDestinationItem(vodRoute(Routes.VOD), R.string.nav_vod, Icons.Outlined.VideoLibrary, Icons.Filled.VideoLibrary))
                     insertedVod = true
                 }
                 else -> add(destination.toDestinationItem())
@@ -181,8 +181,8 @@ private fun AppTopLevelDestination.toDestinationItem(): AppDestinationItem = whe
     AppTopLevelDestination.HOME -> AppDestinationItem(Routes.HOME, R.string.nav_home, Icons.Outlined.Home, Icons.Filled.Home, R.string.nav_home_short)
     AppTopLevelDestination.LIVE_TV -> AppDestinationItem(Routes.LIVE_TV, R.string.nav_live_tv, Icons.Outlined.Sensors, Icons.Filled.Sensors, R.string.nav_live_tv_short)
     AppTopLevelDestination.SPORTS -> AppDestinationItem(Routes.SPORTS, R.string.nav_sports, Icons.Outlined.SportsSoccer, Icons.Filled.SportsSoccer)
-    AppTopLevelDestination.MOVIES -> AppDestinationItem(Routes.MOVIES, R.string.nav_movies, Icons.Outlined.Movie, Icons.Filled.Movie, R.string.nav_movies_short)
-    AppTopLevelDestination.SERIES -> AppDestinationItem(Routes.SERIES, R.string.nav_series, Icons.Outlined.Tv, Icons.Filled.Tv)
+    AppTopLevelDestination.MOVIES -> AppDestinationItem(vodRoute(Routes.MOVIES), R.string.nav_movies, Icons.Outlined.Movie, Icons.Filled.Movie, R.string.nav_movies_short)
+    AppTopLevelDestination.SERIES -> AppDestinationItem(vodRoute(Routes.SERIES), R.string.nav_series, Icons.Outlined.Tv, Icons.Filled.Tv)
     AppTopLevelDestination.DOWNLOADS -> AppDestinationItem(Routes.DOWNLOADS, R.string.nav_downloads, Icons.Outlined.Download, Icons.Filled.Download)
     AppTopLevelDestination.GUIDE -> AppDestinationItem(Routes.EPG, R.string.nav_epg, Icons.Outlined.ViewTimeline, Icons.Filled.ViewTimeline)
     AppTopLevelDestination.SEARCH -> AppDestinationItem(Routes.SEARCH, R.string.search_title, Icons.Default.Search)
@@ -224,3 +224,7 @@ private val BrandTileSize = 28.dp
 private val BrandTileShape = RoundedCornerShape(7.dp)
 // The tile spans about 76% of the 108dp launcher foreground.
 private const val LauncherForegroundToTile = 1.32f
+
+/** B2B STREAMVAULT: a line without movies and series opens the panel add-ons' ones (Extensions) instead. */
+private fun vodRoute(route: String): String =
+    if (com.streamvault.domain.b2b.B2BManaged.locked && com.streamvault.domain.b2b.B2BManaged.addonVodOnly) Routes.ADDONS else route

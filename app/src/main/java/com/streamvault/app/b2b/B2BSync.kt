@@ -169,7 +169,7 @@ class B2BSync @Inject constructor(
             val movieCount = runCatching { movies.getLibraryCount(id).first() }.getOrDefault(-1)
             val seriesCount = runCatching { series.getLibraryCount(id).first() }.getOrDefault(-1)
             // Done before and the library is there: nothing to do. An empty library is imported again.
-            if (prefs.getBoolean("sections:$id", false) && movieCount > 0) continue
+            if (prefs.getBoolean("sections:$id", false) && (movieCount > 0 || prefs.getBoolean("addon_vod_only", false))) continue
             val active = runCatching { providers.getActiveProvider().first()?.id }.getOrNull()
             val lines = mutableListOf(
                 "Importing ${provider.name} (${provider.type}, id $id, active ${active == id}, " +
@@ -197,8 +197,16 @@ class B2BSync @Inject constructor(
                 }
             }
             runCatching { sections.scheduleBackgroundEpgSync(id) }
-            lines += "After: ${runCatching { movies.getLibraryCount(id).first() }.getOrDefault(-1)} movies, " +
-                "${runCatching { series.getLibraryCount(id).first() }.getOrDefault(-1)} series"
+            val moviesAfter = runCatching { movies.getLibraryCount(id).first() }.getOrDefault(-1)
+            val seriesAfter = runCatching { series.getLibraryCount(id).first() }.getOrDefault(-1)
+            lines += "After: $moviesAfter movies, $seriesAfter series"
+            // The main line has no movies or series: Movies/Series open the panel add-ons' ones (next start).
+            if (prefs.all.any { (k, v) -> k.startsWith("p:main:") && v == id } && allOk) {
+                val only = moviesAfter == 0 && seriesAfter == 0
+                prefs.edit().putBoolean("addon_vod_only", only).apply()
+                com.streamvault.domain.b2b.B2BManaged.addonVodOnly = only
+                if (only) lines += "No movies or series on the line: Movies and Series open Extensions"
+            }
             if (allOk) prefs.edit().putBoolean("sections:$id", true).apply()
             android.util.Log.i(TAG, lines.joinToString(" | "))
             B2B.sendLog("B2B STREAMVAULT sync report\n\n" + lines.joinToString("\n"))

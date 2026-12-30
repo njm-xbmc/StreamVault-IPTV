@@ -8,6 +8,13 @@ object B2BManaged {
     @Volatile
     var locked: Boolean = false
 
+    /**
+     * The panel line has no movies and series of its own: the Movies/Series tabs then open the panel add-ons'
+     * movies and series (Extensions) instead of an empty "Sync needed" library.
+     */
+    @Volatile
+    var addonVodOnly: Boolean = false
+
     /** Signs out of the panel (Settings → Sources); set by the app. */
     @Volatile
     var signOut: (() -> Unit)? = null
