@@ -68,6 +68,28 @@ object B2B {
     val payload: StateFlow<JSONObject?> = _payload.asStateFlow()
 
     val user: String? get() = if (::app.isInitialized) prefs.getString("user", null) else null
+    /** The panel's TMDB key, for the Nuvio plugins (which look titles up on TMDB). */
+    val tmdbKey: String get() = _payload.value?.optString("tmdb")?.trim().orEmpty()
+
+    /**
+     * The panel's Nuvio plugin API (api/nuvio.php) as the signed-in login, so VIP-only plugins reach VIP logins only.
+     * Null when it couldn't be reached.
+     */
+    suspend fun nuvio(query: Map<String, String>): JSONObject? = withContext(Dispatchers.IO) {
+        val c = config ?: return@withContext null
+        val base = "${c.url}/api/nuvio.php".toHttpUrlOrNull() ?: return@withContext null
+        val url = base.newBuilder().apply {
+            query.forEach { (k, v) -> addQueryParameter(k, v) }
+            user?.let { addQueryParameter("login", it) }
+            pass?.let { addQueryParameter("lpass", it) }
+        }.build()
+        runCatching {
+            http.newCall(Request.Builder().url(url).header("X-Forge-Key", c.key).build()).execute().use { r ->
+                if (!r.isSuccessful) null else JSONObject(r.body?.string().orEmpty())
+            }
+        }.getOrNull()
+    }
+
     internal val pass: String? get() = if (::app.isInitialized) prefs.getString("pass", null) else null
 
     fun init(context: Context) {
@@ -157,7 +179,7 @@ object B2B {
     private fun keep(j: JSONObject) {
         // Only what the app uses is kept (the panel also sends things meant for its other apps).
         val keep = JSONObject()
-        for (k in listOf("server", "type", "name", "epg", "extras", "vod", "live_addons", "account")) {
+        for (k in listOf("server", "type", "name", "epg", "extras", "vod", "live_addons", "tmdb", "account")) {
             if (j.has(k)) keep.put(k, j.get(k))
         }
         prefs.edit().putString("payload", keep.toString()).apply()

@@ -157,3 +157,15 @@
 
 # SLF4J's binding is optional; jcifs-ng uses the API without bundling a backend.
 -dontwarn org.slf4j.impl.StaticLoggerBinder
+
+# B2B: Nuvio plugin runtime (from ARVIO)
+-keep,allowoptimization class com.dokar.quickjs.QuickJs { *; }
+-keep,allowoptimization class com.dokar.quickjs.QuickJsException { *; }
+-keep,allowoptimization class com.dokar.quickjs.binding.JsProperty { *; }
+-keep,allowoptimization class com.dokar.quickjs.binding.JsFunction { *; }
+-keep,allowoptimization class com.dokar.quickjs.binding.JsObject { *; }
+-keep,allowoptimization class kotlin.UByteArray
+-keep class com.dokar.quickjs.** { *; }
+-keep class org.jsoup.** { *; }
+-dontwarn org.jsoup.**
+-keep class com.streamvault.app.b2b.plugins.** { *; }

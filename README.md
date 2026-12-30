@@ -2,6 +2,8 @@
 > original repository: https://github.com/Davidona/StreamVault-IPTV · support the developer: https://ko-fi.com/davidona.
 > It is a modified version that signs in to a provider's panel for its sources. It is not the original StreamVault,
 > and is used with the developer's permission under the StreamVault licence (see [LICENSE](LICENSE)).
+> The provider's Nuvio plugins run with the plugin runtime from ARVIO (https://github.com/ProdigyV21/ARVIO,
+> Apache License 2.0), in `app/src/main/java/com/streamvault/app/b2b/plugins`.
 
 # StreamVault
 

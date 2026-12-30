@@ -38,6 +38,7 @@ class B2BSync @Inject constructor(
     private val sections: com.streamvault.domain.settings.SettingsOperations,
     private val movies: com.streamvault.domain.repository.MovieRepository,
     private val series: com.streamvault.domain.repository.SeriesRepository,
+    private val plugins: com.streamvault.app.b2b.plugins.B2BPlugins,
 ) {
     enum class State { IDLE, WORKING, READY, FAILED }
 
@@ -57,6 +58,8 @@ class B2BSync @Inject constructor(
         if (!B2B.enabled || started) return
         started = true
         if (hasApplied) _state.value = State.READY
+        // The plugins' add-on answers from the last sync's plugins until this sync has read the panel again.
+        if (plugins.count > 0) plugins.start()
         scope.launch {
             // One sync after another (a newer answer from the panel waits for the running sync, never cancels it).
             B2B.payload.collect { payload ->
@@ -260,6 +263,12 @@ class B2BSync @Inject constructor(
             j.optJSONArray("live_addons")?.let { a ->
                 (0 until a.length()).map { a.optString(it) }.filter { it.startsWith("http") }.forEach { add(it) }
             }
+            // The panel's Nuvio plugins, run on this device and offered to the app as its own stream add-on.
+            plugins.refresh().forEach { note(it) }
+            if (plugins.count > 0) {
+                plugins.start()
+                add(plugins.addonUrl)
+            }
         }.distinct()
         val installed = addons.observeAddons().first()
         for (a in installed) {
@@ -288,6 +297,7 @@ class B2BSync @Inject constructor(
             for (a in addons.observeAddons().first()) addons.removeAddon(a.id)
         }
         prefs.edit().clear().apply()
+        plugins.clear()
         _state.value = State.IDLE
     }
 

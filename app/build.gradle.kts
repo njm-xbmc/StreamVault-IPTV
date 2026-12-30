@@ -535,6 +535,11 @@ dependencies {
     implementation(libs.retrofit)
     implementation(libs.retrofit.gson)
     implementation(libs.okhttp)
+    // B2B: the provider's Nuvio plugins run on the device with ARVIO's plugin runtime (QuickJS + jsoup + crypto-js).
+    implementation(files("libs/quickjs-kt-android-1.0.5-arvio.aar"))
+    implementation("org.jsoup:jsoup:1.17.2")
+    implementation(libs.gson)
+    implementation("org.webjars.npm:crypto-js:4.2.0")
     implementation(libs.okhttp.logging)
     implementation(libs.zxing.core)
     implementation(libs.kotlinx.serialization.json)
