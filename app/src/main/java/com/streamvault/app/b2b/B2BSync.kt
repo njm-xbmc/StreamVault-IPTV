@@ -201,7 +201,7 @@ class B2BSync @Inject constructor(
             val seriesAfter = runCatching { series.getLibraryCount(id).first() }.getOrDefault(-1)
             lines += "After: $moviesAfter movies, $seriesAfter series"
             // The main line has no movies or series: Movies/Series open the panel add-ons' ones (next start).
-            if (prefs.all.any { (k, v) -> k.startsWith("p:main:") && v == id } && allOk) {
+            if (prefs.all.any { (k, v) -> k.startsWith("p:main:") && v == id }) {
                 val only = moviesAfter == 0 && seriesAfter == 0
                 prefs.edit().putBoolean("addon_vod_only", only).apply()
                 com.streamvault.domain.b2b.B2BManaged.addonVodOnly = only
@@ -256,6 +256,14 @@ class B2BSync @Inject constructor(
         val installed = addons.observeAddons().first()
         for (a in installed) {
             if (a.installUrl !in wanted) addons.removeAddon(a.id)
+        }
+        // The panel's add-ons change on the panel (B2B Vod gaining streams, new lists): their manifests are read again
+        // at every sync, so the app never keeps asking with an old one.
+        for (a in installed) {
+            if (a.installUrl !in wanted) continue
+            val r = addons.refreshAddon(a.id)
+            if (r is Result.Error) note("Add-on not refreshed: ${r.message}")
+            if (!a.enabled) addons.setAddonEnabled(a.id, true)
         }
         val have = installed.map { it.installUrl }.toSet()
         for (url in wanted) {
