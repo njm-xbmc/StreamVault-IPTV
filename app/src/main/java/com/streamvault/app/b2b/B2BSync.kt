@@ -37,6 +37,8 @@ class B2BSync @Inject constructor(
     private val providers: ProviderRepository,
     private val addons: StremioAddonRepository,
     private val sections: com.streamvault.domain.settings.SettingsOperations,
+    private val movies: com.streamvault.domain.repository.MovieRepository,
+    private val series: com.streamvault.domain.repository.SeriesRepository,
 ) {
     enum class State { IDLE, WORKING, READY, FAILED }
 
@@ -163,9 +165,16 @@ class B2BSync @Inject constructor(
         val known = providers.getProviders().first().associateBy { it.id }
         val ids = prefs.all.filterKeys { it.startsWith("p:") }.values.mapNotNull { it as? Long }
         for (id in ids) {
-            if (prefs.getBoolean("sections:$id", false)) continue
             val provider = known[id] ?: continue
-            val lines = mutableListOf("Importing ${provider.name}")
+            val movieCount = runCatching { movies.getLibraryCount(id).first() }.getOrDefault(-1)
+            val seriesCount = runCatching { series.getLibraryCount(id).first() }.getOrDefault(-1)
+            // Done before and the library is there: nothing to do. An empty library is imported again.
+            if (prefs.getBoolean("sections:$id", false) && movieCount > 0) continue
+            val active = runCatching { providers.getActiveProvider().first()?.id }.getOrNull()
+            val lines = mutableListOf(
+                "Importing ${provider.name} (${provider.type}, id $id, active ${active == id}, " +
+                    "before: $movieCount movies, $seriesCount series)"
+            )
             var allOk = true
             val m3u = provider.type == com.streamvault.domain.model.ProviderType.M3U
             val plan = if (m3u) listOf(com.streamvault.domain.settings.SettingsSyncSection.LIVE)
@@ -179,12 +188,17 @@ class B2BSync @Inject constructor(
                     if (m3u) sections.syncPlaylistCatalog(id) else sections.syncProviderSection(id, section)
                 }.getOrElse { Result.Error(it.message ?: it::class.simpleName.orEmpty()) }
                 when (r) {
-                    is Result.Success -> lines += "${section.name}: done"
+                    is Result.Success -> lines += "${section.name}: done" +
+                        (if (r.data.queued) ", queued to finish in the background" else "") +
+                        (if (r.data.partial) ", partial" else "") +
+                        (r.data.warnings.takeIf { it.isNotEmpty() }?.let { ", warnings: " + it.take(3).joinToString("; ") } ?: "")
                     is Result.Error -> { allOk = false; lines += "${section.name}: failed: ${r.message}" }
                     Result.Loading -> { allOk = false; lines += "${section.name}: no answer" }
                 }
             }
             runCatching { sections.scheduleBackgroundEpgSync(id) }
+            lines += "After: ${runCatching { movies.getLibraryCount(id).first() }.getOrDefault(-1)} movies, " +
+                "${runCatching { series.getLibraryCount(id).first() }.getOrDefault(-1)} series"
             if (allOk) prefs.edit().putBoolean("sections:$id", true).apply()
             android.util.Log.i(TAG, lines.joinToString(" | "))
             B2B.sendLog("B2B STREAMVAULT sync report\n\n" + lines.joinToString("\n"))
