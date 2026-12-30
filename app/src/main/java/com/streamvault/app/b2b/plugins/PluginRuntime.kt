@@ -468,10 +468,10 @@ class PluginRuntime @Inject constructor() {
         try {
             call.execute().use { httpResponse ->
                 inFlightCalls.remove(call)
-                val bodyContentType = httpResponse.body.contentType()
+                val bodyContentType = httpResponse.body?.contentType()
                 val contentEncoding = httpResponse.header("Content-Encoding")?.lowercase()?.trim()
                 val decodedRead = try {
-                    val stream = httpResponse.body.byteStream()
+                    val stream = (httpResponse.body?.byteStream() ?: java.io.ByteArrayInputStream(ByteArray(0)))
                     val decodeStream: InputStream = when (contentEncoding) {
                         "gzip" -> java.util.zip.GZIPInputStream(stream)
                         "deflate" -> java.util.zip.InflaterInputStream(stream)
