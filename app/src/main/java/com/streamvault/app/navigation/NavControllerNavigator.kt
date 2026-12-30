@@ -53,9 +53,10 @@ internal class NavControllerNavigator(
     }
 
     internal fun navigateIfResumed(
-        destination: AppDestination,
+        requested: AppDestination,
         options: NavigationOptions = NavigationOptions()
     ): Boolean {
+        val destination = requested.panelDestination()
         if (navController.currentBackStackEntry?.lifecycle?.currentState?.isAtLeast(Lifecycle.State.RESUMED) != true) {
             return false
         }
@@ -118,7 +119,8 @@ internal class NavControllerNavigator(
     private fun isResumed(): Boolean =
         navController.currentBackStackEntry?.lifecycle?.currentState?.isAtLeast(Lifecycle.State.RESUMED) == true
 
-    private fun navigateReplacingCurrent(destination: AppDestination): Boolean {
+    private fun navigateReplacingCurrent(requested: AppDestination): Boolean {
+        val destination = requested.panelDestination()
         if (!isResumed()) return false
         if (destination.closedByPanel()) return false
         val currentDestinationId = navController.currentBackStackEntry?.destination?.id
@@ -179,3 +181,12 @@ internal fun AppDestination.closedByPanel(): Boolean = com.streamvault.domain.b2
     is AppDestination.ProviderSetup, is AppDestination.SingleStream, AppDestination.Plugins -> true
     else -> false
 }
+
+/**
+ * B2B STREAMVAULT: on a line without movies and series of its own, Movies, Series and the combined catalogue open
+ * the panel add-ons' movies and series (Extensions), from the menu, More or anywhere else.
+ */
+internal fun AppDestination.panelDestination(): AppDestination =
+    if (com.streamvault.domain.b2b.B2BManaged.locked && com.streamvault.domain.b2b.B2BManaged.addonVodOnly &&
+        (this == AppDestination.Movies || this == AppDestination.Series || this == AppDestination.Vod)
+    ) AppDestination.Addons else this
