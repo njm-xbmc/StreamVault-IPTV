@@ -36,4 +36,8 @@ object B2BManaged {
      */
     @Volatile
     var scoreInfo: ((String, String?) -> Pair<Int, List<String>>)? = null
+
+    /** Home's Play now: the movie (item id) whose best link plays as soon as its page opens. */
+    @Volatile
+    var playNowOnOpen: String? = null
 }

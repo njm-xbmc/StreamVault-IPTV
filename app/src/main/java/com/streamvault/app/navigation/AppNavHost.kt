@@ -101,6 +101,13 @@ internal fun AppNavHost(
                     onOpen = { addonId, history -> navController.navigate(com.streamvault.feature.stremio.navigation.StremioRoutePatterns.historyRoute(addonId, history)) },
                     onDetails = { addonId, preview -> navController.navigate(com.streamvault.feature.stremio.navigation.StremioRoutePatterns.itemRoute(addonId, preview)) })
             },
+            b2bHomeContent = {
+                com.streamvault.feature.stremio.navigation.B2BHome(
+                    title = androidx.compose.ui.res.stringResource(com.streamvault.app.R.string.nav_home),
+                    navController = navController,
+                    scaffold = appStremioScaffold(onTopLevelDestinationRequested)
+                )
+            },
             b2bVodContent = { series ->
                 com.streamvault.feature.stremio.navigation.B2BVodBrowse(
                     series = series,

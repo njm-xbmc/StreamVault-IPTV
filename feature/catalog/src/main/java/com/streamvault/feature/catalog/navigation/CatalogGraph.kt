@@ -47,9 +47,15 @@ fun NavGraphBuilder.registerCatalogGraph(
     stremioContent: @androidx.compose.runtime.Composable () -> Boolean = { false },
     /** B2B STREAMVAULT: Movies/Series on a line without its own (true = series); null = the normal screens. */
     b2bVodContent: (@androidx.compose.runtime.Composable (Boolean) -> Unit)? = null,
+    /** B2B STREAMVAULT: Home on a line without movies and series of its own; null = the normal dashboard. */
+    b2bHomeContent: (@androidx.compose.runtime.Composable () -> Unit)? = null,
     decodeDestination: (String) -> AppDestination? = ::decodeCatalogReturnDestination,
 ) {
     composable(CatalogRoutePatterns.HOME) {
+        if (b2bHomeContent != null && com.streamvault.domain.b2b.B2BManaged.locked && com.streamvault.domain.b2b.B2BManaged.addonVodOnly) {
+            b2bHomeContent()
+            return@composable
+        }
         DashboardScreen(
             onDestinationRequested = onTopLevelDestinationRequested,
             onAddProvider = { actions.navigate(AppDestination.ProviderSetup()) },

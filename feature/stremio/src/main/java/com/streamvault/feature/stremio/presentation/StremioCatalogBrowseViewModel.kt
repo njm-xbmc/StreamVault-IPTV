@@ -334,6 +334,13 @@ class StremioCatalogBrowseViewModel @Inject constructor(
         }
     }
 
+    /** B2B Home: loads a row's first page without selecting it (Home shows several rows at once). */
+    fun ensureLoaded(key: StremioCatalogRowKey) {
+        val row = _state.value.rows.firstOrNull { it.key == key } ?: return
+        if (row.isLocked || row.blockedReason != null || row.waitingForInput != null) return
+        if (row.pageCount == 0 && !row.loading && row.error == null) startRequest(key, reset = true, debounceMs = 0L)
+    }
+
     fun selectCatalog(key: StremioCatalogRowKey) {
         val row = _state.value.rows.firstOrNull { it.key == key } ?: return
         if (row.isLocked) return

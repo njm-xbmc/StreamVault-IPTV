@@ -139,6 +139,13 @@ internal fun StremioItemDetailScreen(
     val movieVideoId = if (state.preview.type == StremioMediaType.TV || state.metadata?.isLive == true) state.preview.id
         else state.metadata?.defaultVideoId ?: state.preview.id
     val onPlayNow: (() -> Unit)? = if (com.streamvault.domain.b2b.B2BManaged.locked) ({ viewModel.playNow(movieVideoId) }) else null
+    // Home's Play now: this movie's best link plays as soon as its page has loaded.
+    LaunchedEffect(state.metadata != null) {
+        val pending = com.streamvault.domain.b2b.B2BManaged.playNowOnOpen ?: return@LaunchedEffect
+        if (state.metadata == null) return@LaunchedEffect
+        com.streamvault.domain.b2b.B2BManaged.playNowOnOpen = null
+        if (pending == state.preview.id && state.preview.type == StremioMediaType.MOVIE) onPlayNow?.invoke()
+    }
     scaffold(
         AppDestination.Addons,
         state.displayName,

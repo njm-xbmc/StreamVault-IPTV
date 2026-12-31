@@ -184,3 +184,24 @@ fun B2BVodBrowse(
         }
     )
 }
+
+/**
+ * B2B STREAMVAULT Home, on a line without movies and series of its own: a hero of the newest films and series,
+ * Continue watching and the panel add-ons' catalogues, newest first. Tiles open the title's page.
+ */
+@androidx.compose.runtime.Composable
+fun B2BHome(
+    title: String,
+    navController: NavHostController,
+    scaffold: StremioScaffoldContent
+) {
+    val browseViewModel: StremioCatalogBrowseViewModel = hiltViewModel()
+    val viewingViewModel: com.streamvault.feature.stremio.presentation.StremioViewingViewModel = hiltViewModel()
+    com.streamvault.feature.stremio.presentation.B2BHomeScreen(
+        title = title,
+        scaffold = scaffold,
+        browseViewModel = browseViewModel,
+        viewingViewModel = viewingViewModel,
+        onOpenItem = { addonId, preview -> navController.navigate(StremioRoutePatterns.itemRoute(addonId, preview)) }
+    )
+}
