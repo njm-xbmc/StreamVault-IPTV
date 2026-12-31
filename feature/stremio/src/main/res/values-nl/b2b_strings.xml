@@ -5,4 +5,10 @@
     <string name="b2b_play_now_finding">Beste link zoeken…</string>
     <string name="b2b_play_now_none">Geen afspeelbare link gevonden. Kies er een uit de lijst.</string>
     <string name="b2b_score_points">%1$s pnt</string>
+    <string name="b2b_cast">Cast</string>
+    <string name="b2b_director">Regie: %1$s</string>
+    <string name="b2b_creator">Gemaakt door %1$s</string>
+    <string name="b2b_rating">Beoordeling %1$s</string>
+    <string name="b2b_aired">Uitgezonden op %1$s</string>
+    <string name="b2b_airs">Uitzending op %1$s</string>
 </resources>

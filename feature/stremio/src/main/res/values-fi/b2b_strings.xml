@@ -5,4 +5,10 @@
     <string name="b2b_play_now_finding">Etsitään parasta linkkiä…</string>
     <string name="b2b_play_now_none">Toistettavaa linkkiä ei löytynyt. Valitse linkki luettelosta.</string>
     <string name="b2b_score_points">%1$s p</string>
+    <string name="b2b_cast">Näyttelijät</string>
+    <string name="b2b_director">Ohjaaja: %1$s</string>
+    <string name="b2b_creator">Luoja: %1$s</string>
+    <string name="b2b_rating">Arvosana %1$s</string>
+    <string name="b2b_aired">Esitetty %1$s</string>
+    <string name="b2b_airs">Esitetään %1$s</string>
 </resources>

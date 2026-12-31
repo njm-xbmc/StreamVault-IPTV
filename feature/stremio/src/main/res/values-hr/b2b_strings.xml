@@ -5,4 +5,10 @@
     <string name="b2b_play_now_finding">Traži se najbolja poveznica…</string>
     <string name="b2b_play_now_none">Nije pronađena poveznica za reprodukciju. Odaberite jednu s popisa.</string>
     <string name="b2b_score_points">%1$s bod.</string>
+    <string name="b2b_cast">Glumci</string>
+    <string name="b2b_director">Redatelj: %1$s</string>
+    <string name="b2b_creator">Autor: %1$s</string>
+    <string name="b2b_rating">Ocjena %1$s</string>
+    <string name="b2b_aired">Emitirano %1$s</string>
+    <string name="b2b_airs">Emitira se %1$s</string>
 </resources>

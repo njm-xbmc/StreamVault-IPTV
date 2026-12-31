@@ -5,4 +5,10 @@
     <string name="b2b_play_now_finding">最適なリンクを探しています…</string>
     <string name="b2b_play_now_none">再生できるリンクが見つかりませんでした。一覧から選んでください。</string>
     <string name="b2b_score_points">%1$s pt</string>
+    <string name="b2b_cast">キャスト</string>
+    <string name="b2b_director">監督: %1$s</string>
+    <string name="b2b_creator">クリエイター: %1$s</string>
+    <string name="b2b_rating">評価 %1$s</string>
+    <string name="b2b_aired">%1$s 放送</string>
+    <string name="b2b_airs">%1$s 放送予定</string>
 </resources>

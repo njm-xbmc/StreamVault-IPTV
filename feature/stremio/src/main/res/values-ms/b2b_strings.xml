@@ -5,4 +5,10 @@
     <string name="b2b_play_now_finding">Mencari pautan terbaik…</string>
     <string name="b2b_play_now_none">Tiada pautan boleh dimainkan ditemui. Pilih satu daripada senarai.</string>
     <string name="b2b_score_points">%1$s mata</string>
+    <string name="b2b_cast">Pelakon</string>
+    <string name="b2b_director">Pengarah: %1$s</string>
+    <string name="b2b_creator">Dicipta oleh %1$s</string>
+    <string name="b2b_rating">Penarafan %1$s</string>
+    <string name="b2b_aired">Disiarkan %1$s</string>
+    <string name="b2b_airs">Akan disiarkan %1$s</string>
 </resources>

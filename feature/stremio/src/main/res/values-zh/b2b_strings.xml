@@ -5,4 +5,10 @@
     <string name="b2b_play_now_finding">正在寻找最佳链接…</string>
     <string name="b2b_play_now_none">未找到可播放的链接。请从列表中选择一个。</string>
     <string name="b2b_score_points">%1$s 分</string>
+    <string name="b2b_cast">演员</string>
+    <string name="b2b_director">导演：%1$s</string>
+    <string name="b2b_creator">创作者：%1$s</string>
+    <string name="b2b_rating">评分 %1$s</string>
+    <string name="b2b_aired">%1$s 播出</string>
+    <string name="b2b_airs">%1$s 播出</string>
 </resources>

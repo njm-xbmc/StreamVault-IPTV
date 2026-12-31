@@ -33,7 +33,10 @@ data class StremioMetaDetail(
     val isLive: Boolean = false,
     val hasScheduledVideos: Boolean = false,
     val posterShape: String = "poster",
-    val links: List<StremioMetaLink> = emptyList()
+    val links: List<StremioMetaLink> = emptyList(),
+    /** B2B Vod: the cast with roles and photos (TMDB). */
+    val castMembers: List<StremioCastMember> = emptyList(),
+    val tagline: String? = null
 ) {
     fun seasons(): List<Int> = videos.mapNotNull { it.season }.distinct().sorted()
 
@@ -49,6 +52,8 @@ fun StremioMetaDetail.toPreview() = StremioMetaPreview(
     logo = logo, description = description, releaseInfo = releaseInfo,
     imdbRating = imdbRating, genres = genres, runtime = runtime, posterShape = posterShape
 )
+
+data class StremioCastMember(val name: String, val role: String? = null, val photo: String? = null)
 
 data class StremioMetaLink(val name: String, val category: String, val url: String)
 

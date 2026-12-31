@@ -5,4 +5,10 @@
     <string name="b2b_play_now_finding">सबसे अच्छा लिंक खोजा जा रहा है…</string>
     <string name="b2b_play_now_none">चलाने योग्य कोई लिंक नहीं मिला। सूची में से एक चुनें।</string>
     <string name="b2b_score_points">%1$s अंक</string>
+    <string name="b2b_cast">कलाकार</string>
+    <string name="b2b_director">निर्देशक: %1$s</string>
+    <string name="b2b_creator">निर्माता: %1$s</string>
+    <string name="b2b_rating">रेटिंग %1$s</string>
+    <string name="b2b_aired">प्रसारित %1$s</string>
+    <string name="b2b_airs">प्रसारण %1$s</string>
 </resources>

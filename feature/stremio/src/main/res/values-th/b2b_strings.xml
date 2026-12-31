@@ -5,4 +5,10 @@
     <string name="b2b_play_now_finding">กำลังค้นหาลิงก์ที่ดีที่สุด…</string>
     <string name="b2b_play_now_none">ไม่พบลิงก์ที่เล่นได้ เลือกจากรายการ</string>
     <string name="b2b_score_points">%1$s คะแนน</string>
+    <string name="b2b_cast">นักแสดง</string>
+    <string name="b2b_director">ผู้กำกับ: %1$s</string>
+    <string name="b2b_creator">สร้างโดย %1$s</string>
+    <string name="b2b_rating">คะแนน %1$s</string>
+    <string name="b2b_aired">ออกอากาศ %1$s</string>
+    <string name="b2b_airs">จะออกอากาศ %1$s</string>
 </resources>

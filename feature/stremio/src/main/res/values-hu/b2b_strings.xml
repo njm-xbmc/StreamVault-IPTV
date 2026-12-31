@@ -5,4 +5,10 @@
     <string name="b2b_play_now_finding">A legjobb link keresése…</string>
     <string name="b2b_play_now_none">Nem található lejátszható link. Válassz egyet a listából.</string>
     <string name="b2b_score_points">%1$s pont</string>
+    <string name="b2b_cast">Szereplők</string>
+    <string name="b2b_director">Rendező: %1$s</string>
+    <string name="b2b_creator">Alkotó: %1$s</string>
+    <string name="b2b_rating">Értékelés %1$s</string>
+    <string name="b2b_aired">Adásba került: %1$s</string>
+    <string name="b2b_airs">Adásba kerül: %1$s</string>
 </resources>

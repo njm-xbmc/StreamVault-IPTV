@@ -5,4 +5,10 @@
     <string name="b2b_play_now_finding">Letar efter den bästa länken…</string>
     <string name="b2b_play_now_none">Ingen spelbar länk hittades. Välj en i listan.</string>
     <string name="b2b_score_points">%1$s p</string>
+    <string name="b2b_cast">Rollista</string>
+    <string name="b2b_director">Regi: %1$s</string>
+    <string name="b2b_creator">Skapad av %1$s</string>
+    <string name="b2b_rating">Betyg %1$s</string>
+    <string name="b2b_aired">Sändes %1$s</string>
+    <string name="b2b_airs">Sänds %1$s</string>
 </resources>

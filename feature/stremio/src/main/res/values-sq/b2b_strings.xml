@@ -5,4 +5,10 @@
     <string name="b2b_play_now_finding">Po kërkohet lidhja më e mirë…</string>
     <string name="b2b_play_now_none">Nuk u gjet asnjë lidhje që mund të luhet. Zgjidhni një nga lista.</string>
     <string name="b2b_score_points">%1$s pikë</string>
+    <string name="b2b_cast">Aktorët</string>
+    <string name="b2b_director">Regjisori: %1$s</string>
+    <string name="b2b_creator">Krijuar nga %1$s</string>
+    <string name="b2b_rating">Vlerësimi %1$s</string>
+    <string name="b2b_aired">Transmetuar më %1$s</string>
+    <string name="b2b_airs">Transmetohet më %1$s</string>
 </resources>

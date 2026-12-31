@@ -5,4 +5,10 @@
     <string name="b2b_play_now_finding">מחפש את הקישור הטוב ביותר…</string>
     <string name="b2b_play_now_none">לא נמצא קישור שניתן להפעיל. בחרו אחד מהרשימה.</string>
     <string name="b2b_score_points">%1$s נק׳</string>
+    <string name="b2b_cast">שחקנים</string>
+    <string name="b2b_director">במאי: %1$s</string>
+    <string name="b2b_creator">נוצר על ידי %1$s</string>
+    <string name="b2b_rating">דירוג %1$s</string>
+    <string name="b2b_aired">שודר ב-%1$s</string>
+    <string name="b2b_airs">ישודר ב-%1$s</string>
 </resources>

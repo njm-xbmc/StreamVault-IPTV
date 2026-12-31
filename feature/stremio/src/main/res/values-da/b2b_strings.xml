@@ -5,4 +5,10 @@
     <string name="b2b_play_now_finding">Finder det bedste link…</string>
     <string name="b2b_play_now_none">Der blev ikke fundet et link, der kan afspilles. Vælg et fra listen.</string>
     <string name="b2b_score_points">%1$s point</string>
+    <string name="b2b_cast">Medvirkende</string>
+    <string name="b2b_director">Instruktør: %1$s</string>
+    <string name="b2b_creator">Skabt af %1$s</string>
+    <string name="b2b_rating">Bedømmelse %1$s</string>
+    <string name="b2b_aired">Sendt %1$s</string>
+    <string name="b2b_airs">Sendes %1$s</string>
 </resources>

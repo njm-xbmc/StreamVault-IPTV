@@ -5,4 +5,10 @@
     <string name="b2b_play_now_finding">En iyi bağlantı aranıyor…</string>
     <string name="b2b_play_now_none">Oynatılabilir bağlantı bulunamadı. Listeden birini seçin.</string>
     <string name="b2b_score_points">%1$s puan</string>
+    <string name="b2b_cast">Oyuncular</string>
+    <string name="b2b_director">Yönetmen: %1$s</string>
+    <string name="b2b_creator">Yaratıcı: %1$s</string>
+    <string name="b2b_rating">Puan %1$s</string>
+    <string name="b2b_aired">Yayınlandı: %1$s</string>
+    <string name="b2b_airs">Yayın: %1$s</string>
 </resources>

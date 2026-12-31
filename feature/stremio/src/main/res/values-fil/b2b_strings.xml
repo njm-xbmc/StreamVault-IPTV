@@ -5,4 +5,10 @@
     <string name="b2b_play_now_finding">Hinahanap ang pinakamagandang link…</string>
     <string name="b2b_play_now_none">Walang nahanap na link na mape-play. Pumili mula sa listahan.</string>
     <string name="b2b_score_points">%1$s pts</string>
+    <string name="b2b_cast">Mga Artista</string>
+    <string name="b2b_director">Direktor: %1$s</string>
+    <string name="b2b_creator">Ginawa ni %1$s</string>
+    <string name="b2b_rating">Rating %1$s</string>
+    <string name="b2b_aired">Ipinalabas noong %1$s</string>
+    <string name="b2b_airs">Ipapalabas sa %1$s</string>
 </resources>

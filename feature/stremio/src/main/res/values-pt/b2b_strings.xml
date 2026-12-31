@@ -5,4 +5,10 @@
     <string name="b2b_play_now_finding">Procurando o melhor link…</string>
     <string name="b2b_play_now_none">Nenhum link reproduzível encontrado. Escolha um da lista.</string>
     <string name="b2b_score_points">%1$s pts</string>
+    <string name="b2b_cast">Elenco</string>
+    <string name="b2b_director">Direção: %1$s</string>
+    <string name="b2b_creator">Criada por %1$s</string>
+    <string name="b2b_rating">Avaliação %1$s</string>
+    <string name="b2b_aired">Exibido em %1$s</string>
+    <string name="b2b_airs">Estreia em %1$s</string>
 </resources>

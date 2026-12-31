@@ -5,4 +5,10 @@
     <string name="b2b_play_now_finding">Hľadá sa najlepší odkaz…</string>
     <string name="b2b_play_now_none">Nenašiel sa prehrateľný odkaz. Vyberte jeden zo zoznamu.</string>
     <string name="b2b_score_points">%1$s b.</string>
+    <string name="b2b_cast">Obsadenie</string>
+    <string name="b2b_director">Réžia: %1$s</string>
+    <string name="b2b_creator">Tvorca: %1$s</string>
+    <string name="b2b_rating">Hodnotenie %1$s</string>
+    <string name="b2b_aired">Vysielané %1$s</string>
+    <string name="b2b_airs">Vysielanie %1$s</string>
 </resources>

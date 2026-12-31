@@ -5,4 +5,10 @@
     <string name="b2b_play_now_finding">Търси се най-добрата връзка…</string>
     <string name="b2b_play_now_none">Не е намерена връзка за пускане. Изберете от списъка.</string>
     <string name="b2b_score_points">%1$s т.</string>
+    <string name="b2b_cast">Актьори</string>
+    <string name="b2b_director">Режисьор: %1$s</string>
+    <string name="b2b_creator">Създаден от %1$s</string>
+    <string name="b2b_rating">Оценка %1$s</string>
+    <string name="b2b_aired">Излъчен на %1$s</string>
+    <string name="b2b_airs">Излъчва се на %1$s</string>
 </resources>

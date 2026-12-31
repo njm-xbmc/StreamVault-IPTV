@@ -5,4 +5,10 @@
     <string name="b2b_play_now_finding">در حال یافتن بهترین پیوند…</string>
     <string name="b2b_play_now_none">پیوند قابل پخشی پیدا نشد. یکی را از فهرست انتخاب کنید.</string>
     <string name="b2b_score_points">%1$s امتیاز</string>
+    <string name="b2b_cast">بازیگران</string>
+    <string name="b2b_director">کارگردان: %1$s</string>
+    <string name="b2b_creator">سازنده: %1$s</string>
+    <string name="b2b_rating">امتیاز %1$s</string>
+    <string name="b2b_aired">پخش‌شده در %1$s</string>
+    <string name="b2b_airs">پخش در %1$s</string>
 </resources>

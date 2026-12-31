@@ -443,8 +443,12 @@ private fun StremioItemDetailContent(
                             horizontalArrangement = Arrangement.spacedBy(14.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
+                            B2BEpisodeStill(video.thumbnail, 168.dp)
                             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                 Text(episodeLabel(video), style = MaterialTheme.typography.titleMedium)
+                                b2bAiredLabel(video.released)?.let {
+                                    Text(it, style = MaterialTheme.typography.bodyMedium, color = AppColors.TextSecondary)
+                                }
                                 if (com.streamvault.domain.model.stremio.stremioWatchedKey(state.preview.type, video.id) in state.watchedKeys)
                                     Text(stringResource(R.string.stremio_status_watched))
                                 video.overview?.takeIf(String::isNotBlank)?.let { overview ->
@@ -692,6 +696,9 @@ private fun StremioItemDetailContent(
                 }
             }
         }
+        state.metadata?.castMembers?.takeIf { it.isNotEmpty() }?.let { members ->
+            item(key = "b2b-cast") { B2BCastRow(members, tv = true) }
+        }
     }
 }
 
@@ -724,6 +731,7 @@ private fun StremioMetadataContent(
                 color = AppColors.TextSecondary
             )
         }
+        B2BMetaFacts(state.metadata, state.preview.type == StremioMediaType.SERIES)
         state.displayDescription?.let { description ->
             Text(
                 description.lineSequence().map(String::trim).filter(String::isNotBlank).joinToString("\n"),

@@ -108,7 +108,15 @@ internal fun StremioMetaDto.toDomain(): StremioMetaDetail? {
                 runCatching { java.net.URI(candidate).scheme?.lowercase() in setOf("http", "https", "stremio") }.getOrDefault(false)
             } ?: return@mapNotNull null
             com.streamvault.domain.model.stremio.StremioMetaLink(name, link.category.orEmpty(), url)
-        }
+        },
+        castMembers = (b2bCast as? kotlinx.serialization.json.JsonArray).orEmpty().mapNotNull { e ->
+            val o = e as? kotlinx.serialization.json.JsonObject ?: return@mapNotNull null
+            fun str(k: String) = (o[k] as? kotlinx.serialization.json.JsonPrimitive)?.takeIf { it.isString }?.content?.trim()?.takeIf(String::isNotEmpty)
+            val name = str("name") ?: return@mapNotNull null
+            val photo = str("photo")?.takeIf { it.startsWith("https://") || it.startsWith("http://") }
+            com.streamvault.domain.model.stremio.StremioCastMember(name, str("role"), photo)
+        }.take(30),
+        tagline = (tagline as? kotlinx.serialization.json.JsonPrimitive)?.takeIf { it.isString }?.content?.trim()?.takeIf(String::isNotEmpty)
     )
 }
 

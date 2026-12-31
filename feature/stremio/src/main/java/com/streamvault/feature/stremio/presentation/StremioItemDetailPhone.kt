@@ -250,6 +250,7 @@ internal fun StremioItemDetailPhone(
                 )
             }
         }
+        item(key = "b2b-facts") { B2BMetaFacts(state.metadata, state.preview.type == StremioMediaType.SERIES) }
 
         if (externalFailed || linkFailed) {
             item(key = "external-failed") { StremioPhoneMessage(stringResource(R.string.stremio_error_generic), error = true) }
@@ -483,6 +484,7 @@ internal fun StremioItemDetailPhone(
                                 horizontalArrangement = Arrangement.spacedBy(spacing.sm),
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
+                                B2BEpisodeStill(video.thumbnail, 112.dp)
                                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing.xxs)) {
                                     Text(
                                         episodeLabel(video),
@@ -491,6 +493,9 @@ internal fun StremioItemDetailPhone(
                                         maxLines = 2,
                                         overflow = TextOverflow.Ellipsis,
                                     )
+                                    b2bAiredLabel(video.released)?.let {
+                                        Text(it, style = MaterialTheme.typography.bodySmall, color = BrowseColors.TextSecondary, maxLines = 1)
+                                    }
                                     if (episodeWatched) {
                                         Row(
                                             verticalAlignment = Alignment.CenterVertically,
@@ -745,6 +750,9 @@ internal fun StremioItemDetailPhone(
                     onAction = { onRetryAddon(failure.source.addonId) },
                 )
             }
+        }
+        state.metadata?.castMembers?.takeIf { it.isNotEmpty() }?.let { members ->
+            item(key = "b2b-cast") { B2BCastRow(members, tv = false) }
         }
     }
 }

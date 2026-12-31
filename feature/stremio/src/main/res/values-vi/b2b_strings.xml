@@ -5,4 +5,10 @@
     <string name="b2b_play_now_finding">Đang tìm liên kết tốt nhất…</string>
     <string name="b2b_play_now_none">Không tìm thấy liên kết phát được. Hãy chọn một liên kết trong danh sách.</string>
     <string name="b2b_score_points">%1$s điểm</string>
+    <string name="b2b_cast">Diễn viên</string>
+    <string name="b2b_director">Đạo diễn: %1$s</string>
+    <string name="b2b_creator">Tạo bởi %1$s</string>
+    <string name="b2b_rating">Đánh giá %1$s</string>
+    <string name="b2b_aired">Đã phát sóng %1$s</string>
+    <string name="b2b_airs">Phát sóng %1$s</string>
 </resources>

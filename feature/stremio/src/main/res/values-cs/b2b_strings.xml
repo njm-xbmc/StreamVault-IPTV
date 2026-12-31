@@ -5,4 +5,10 @@
     <string name="b2b_play_now_finding">Hledá se nejlepší odkaz…</string>
     <string name="b2b_play_now_none">Nebyl nalezen přehratelný odkaz. Vyberte některý ze seznamu.</string>
     <string name="b2b_score_points">%1$s b.</string>
+    <string name="b2b_cast">Obsazení</string>
+    <string name="b2b_director">Režie: %1$s</string>
+    <string name="b2b_creator">Tvůrce: %1$s</string>
+    <string name="b2b_rating">Hodnocení %1$s</string>
+    <string name="b2b_aired">Vysíláno %1$s</string>
+    <string name="b2b_airs">Vysílání %1$s</string>
 </resources>

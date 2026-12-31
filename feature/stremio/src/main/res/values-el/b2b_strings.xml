@@ -5,4 +5,10 @@
     <string name="b2b_play_now_finding">Αναζήτηση του καλύτερου συνδέσμου…</string>
     <string name="b2b_play_now_none">Δεν βρέθηκε σύνδεσμος για αναπαραγωγή. Επιλέξτε έναν από τη λίστα.</string>
     <string name="b2b_score_points">%1$s βαθμ.</string>
+    <string name="b2b_cast">Ηθοποιοί</string>
+    <string name="b2b_director">Σκηνοθεσία: %1$s</string>
+    <string name="b2b_creator">Δημιουργία: %1$s</string>
+    <string name="b2b_rating">Βαθμολογία %1$s</string>
+    <string name="b2b_aired">Προβλήθηκε %1$s</string>
+    <string name="b2b_airs">Προβάλλεται %1$s</string>
 </resources>

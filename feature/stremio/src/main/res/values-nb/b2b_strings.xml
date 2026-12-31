@@ -5,4 +5,10 @@
     <string name="b2b_play_now_finding">Finner den beste lenken…</string>
     <string name="b2b_play_now_none">Fant ingen lenke som kan spilles av. Velg en fra listen.</string>
     <string name="b2b_score_points">%1$s poeng</string>
+    <string name="b2b_cast">Rolleliste</string>
+    <string name="b2b_director">Regi: %1$s</string>
+    <string name="b2b_creator">Skapt av %1$s</string>
+    <string name="b2b_rating">Vurdering %1$s</string>
+    <string name="b2b_aired">Sendt %1$s</string>
+    <string name="b2b_airs">Sendes %1$s</string>
 </resources>

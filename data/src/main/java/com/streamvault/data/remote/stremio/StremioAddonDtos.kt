@@ -83,7 +83,10 @@ internal data class StremioMetaDto(
     val director: JsonElement? = null,
     @Serializable(with = StremioMetaLinkListSerializer::class) val links: List<StremioMetaLinkDto>? = null,
     @Serializable(with = StremioVideoListSerializer::class) val videos: List<StremioVideoDto>? = null,
-    val behaviorHints: StremioMetaBehaviorHintsDto? = null
+    val behaviorHints: StremioMetaBehaviorHintsDto? = null,
+    /** B2B Vod: [{name, role, photo}], read leniently. */
+    val b2bCast: JsonElement? = null,
+    val tagline: JsonElement? = null
 )
 
 @Serializable

@@ -5,4 +5,10 @@
     <string name="b2b_play_now_finding">Se caută cel mai bun link…</string>
     <string name="b2b_play_now_none">Nu s-a găsit niciun link redabil. Alege unul din listă.</string>
     <string name="b2b_score_points">%1$s pct.</string>
+    <string name="b2b_cast">Distribuție</string>
+    <string name="b2b_director">Regia: %1$s</string>
+    <string name="b2b_creator">Creat de %1$s</string>
+    <string name="b2b_rating">Notă %1$s</string>
+    <string name="b2b_aired">Difuzat pe %1$s</string>
+    <string name="b2b_airs">Se difuzează pe %1$s</string>
 </resources>
