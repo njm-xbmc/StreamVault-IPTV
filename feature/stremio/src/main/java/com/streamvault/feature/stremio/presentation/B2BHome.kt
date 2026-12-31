@@ -92,10 +92,20 @@ internal fun B2BHomeScreen(
     val spacing = LocalAppSpacing.current
 
     // Rows: the newest movies and series first (alternating), then the panel's other catalogues in its order.
-    val rows = remember(browse.rows) {
-        val usable = browse.rows.filter {
+    val usable = remember(browse.rows) {
+        browse.rows.filter {
             !it.searchRequired && !it.isLocked && it.blockedReason == null &&
                 it.catalog.type in setOf(StremioMediaType.MOVIE, StremioMediaType.SERIES)
+        }
+    }
+    // The panel's choice of hero rows (STREAMVAULT app page > Home page), in the panel's order.
+    val panelHero = com.streamvault.domain.b2b.B2BManaged.homeHero
+    val heroRows = remember(usable, panelHero) {
+        panelHero.mapNotNull { key -> usable.firstOrNull { it.catalog.type.typeName + ":" + it.catalog.id == key } }
+    }
+    val rows = remember(usable, heroRows) {
+        if (heroRows.isNotEmpty() && com.streamvault.domain.b2b.B2BManaged.homeRowsFirst) {
+            return@remember (heroRows + usable.filterNot { it in heroRows }).take(HOME_ROWS)
         }
         val latestMovies = usable.filter { isLatest(it) && it.catalog.type == StremioMediaType.MOVIE }
         val latestSeries = usable.filter { isLatest(it) && it.catalog.type == StremioMediaType.SERIES }
@@ -105,16 +115,17 @@ internal fun B2BHomeScreen(
         }
         (latest + usable.filterNot { it in latest }).take(HOME_ROWS)
     }
-    LaunchedEffect(rows.map { it.key }) { rows.forEach { browseViewModel.ensureLoaded(it.key) } }
+    LaunchedEffect((rows + heroRows).map { it.key }) { (rows + heroRows).forEach { browseViewModel.ensureLoaded(it.key) } }
 
-    // Hero: the first items with artwork from the newest movie and series rows, taken in turn.
-    val heroSource = rows.filter(::isLatest).ifEmpty { rows.take(2) }
-    val hero = remember(heroSource.map { it.key to it.metas.size }) {
+    // Hero: the panel's rows, or else the newest movie and series rows; their first titles with artwork, in turn.
+    val heroSource = heroRows.ifEmpty { rows.filter(::isLatest).ifEmpty { rows.take(2) } }
+    val heroCount = if (heroRows.isNotEmpty()) com.streamvault.domain.b2b.B2BManaged.homeHeroCount else HERO_ITEMS
+    val hero = remember(heroSource.map { it.key to it.metas.size }, heroCount) {
         val lists = heroSource.map { r -> r.metas.filter { it.background != null || it.poster != null }.map { r.key.addonId to it } }
         buildList {
             var i = 0
-            while (size < HERO_ITEMS && lists.any { i < it.size }) { lists.forEach { l -> l.getOrNull(i)?.let(::add) }; i++ }
-        }.distinctBy { it.second.id }.take(HERO_ITEMS)
+            while (size < heroCount * 2 && lists.any { i < it.size }) { lists.forEach { l -> l.getOrNull(i)?.let(::add) }; i++ }
+        }.distinctBy { it.second.id }.take(heroCount)
     }
 
     // A watching tile held down (or long-pressed on a phone): Details or Dismiss from the row.

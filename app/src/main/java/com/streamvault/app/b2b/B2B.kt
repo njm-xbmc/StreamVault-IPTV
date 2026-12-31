@@ -197,7 +197,7 @@ object B2B {
     private fun keep(j: JSONObject) {
         // Only what the app uses is kept (the panel also sends things meant for its other apps).
         val keep = JSONObject()
-        for (k in listOf("server", "type", "name", "epg", "extras", "vod", "live_addons", "tmdb", "score", "player", "account")) {
+        for (k in listOf("server", "type", "name", "epg", "extras", "vod", "live_addons", "tmdb", "score", "player", "home", "account")) {
             if (j.has(k)) keep.put(k, j.get(k))
         }
         prefs.edit().putString("payload", keep.toString()).apply()

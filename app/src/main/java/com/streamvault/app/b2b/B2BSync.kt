@@ -98,6 +98,16 @@ class B2BSync @Inject constructor(
         failure?.let { note("Sources failed: ${it::class.simpleName}: ${it.message}") }
         attempt { applyAddons(payload) }?.let { note("Add-ons failed: ${it::class.simpleName}: ${it.message}") }
         attempt { applyPlayer(payload) }?.let { note("Player settings failed: ${it::class.simpleName}: ${it.message}") }
+        payload.optJSONObject("home")?.let { h ->
+            val hero = h.optJSONArray("hero")
+            com.streamvault.domain.b2b.B2BManaged.homeHero = (0 until (hero?.length() ?: 0)).mapNotNull { i ->
+                hero?.optJSONObject(i)?.let { o -> o.optString("type") + ":" + o.optString("id") }
+            }
+            com.streamvault.domain.b2b.B2BManaged.homeHeroCount = h.optInt("hero_count", 6).coerceIn(1, 12)
+            com.streamvault.domain.b2b.B2BManaged.homeRowsFirst = h.optBoolean("rows_first")
+            note("Home hero: ${com.streamvault.domain.b2b.B2BManaged.homeHero.size} rows from the panel" +
+                if (com.streamvault.domain.b2b.B2BManaged.homeHero.isEmpty()) " (rows named latest/new are used)" else "")
+        }
         attempt {
             val list = addons.observeAddons().first()
             note("Now on the device: ${providers.getProviders().first().size} providers, ${list.size} add-ons")

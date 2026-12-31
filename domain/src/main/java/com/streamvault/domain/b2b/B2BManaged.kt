@@ -41,6 +41,12 @@ object B2BManaged {
     @Volatile
     var playNowOnOpen: String? = null
 
+    /** Home's hero from the panel (STREAMVAULT app page > Home page): B2B Vod rows as "movie:id" / "series:id". */
+    @Volatile var homeHero: List<String> = emptyList()
+    @Volatile var homeHeroCount: Int = 6
+    /** The hero's rows also come first on Home. */
+    @Volatile var homeRowsFirst: Boolean = false
+
     /** The panel's badge pack (Nuvio / Fusion format): the badges for a stream's text, in the pack's order. */
     @Volatile
     var badges: (suspend (String) -> List<B2BBadge>)? = null
