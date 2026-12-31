@@ -661,6 +661,7 @@ internal fun StremioItemDetailPhone(
                                     modifier = Modifier.weight(1f, fill = false),
                                 )
                             }
+                            B2BStreamScore(stream)
                             if (!canPlay && externalUrl == null) {
                                 Text(
                                     unsupportedStreamLabel(stream),

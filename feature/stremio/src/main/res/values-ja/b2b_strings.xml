@@ -4,4 +4,5 @@
     <string name="b2b_play_now">今すぐ再生</string>
     <string name="b2b_play_now_finding">最適なリンクを探しています…</string>
     <string name="b2b_play_now_none">再生できるリンクが見つかりませんでした。一覧から選んでください。</string>
+    <string name="b2b_score_points">%1$s pt</string>
 </resources>

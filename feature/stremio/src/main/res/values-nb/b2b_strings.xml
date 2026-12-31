@@ -4,4 +4,5 @@
     <string name="b2b_play_now">Spill av nå</string>
     <string name="b2b_play_now_finding">Finner den beste lenken…</string>
     <string name="b2b_play_now_none">Fant ingen lenke som kan spilles av. Velg en fra listen.</string>
+    <string name="b2b_score_points">%1$s poeng</string>
 </resources>

@@ -29,4 +29,8 @@ object B2BManaged {
     /** Starts the provider's plugins looking for a title's links as soon as it opens (type, video id). Set by the app. */
     @Volatile
     var prefetch: ((String, String) -> Unit)? = null
+
+    /** The panel's points for a stream and the names of the rules that gave them, to show beside each link. */
+    @Volatile
+    var scoreInfo: ((String) -> Pair<Int, List<String>>)? = null
 }

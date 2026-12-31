@@ -4,4 +4,5 @@
     <string name="b2b_play_now">Play now</string>
     <string name="b2b_play_now_finding">Finding the best link…</string>
     <string name="b2b_play_now_none">No playable link was found. Pick one from the list.</string>
+    <string name="b2b_score_points">%1$s pts</string>
 </resources>

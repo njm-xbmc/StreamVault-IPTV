@@ -4,4 +4,5 @@
     <string name="b2b_play_now">Lire maintenant</string>
     <string name="b2b_play_now_finding">Recherche du meilleur lien…</string>
     <string name="b2b_play_now_none">Aucun lien lisible trouvé. Choisissez-en un dans la liste.</string>
+    <string name="b2b_score_points">%1$s pts</string>
 </resources>

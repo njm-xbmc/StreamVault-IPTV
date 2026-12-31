@@ -4,4 +4,5 @@
     <string name="b2b_play_now">Reproducir ahora</string>
     <string name="b2b_play_now_finding">Buscando el mejor enlace…</string>
     <string name="b2b_play_now_none">No se encontró ningún enlace reproducible. Elige uno de la lista.</string>
+    <string name="b2b_score_points">%1$s pts</string>
 </resources>

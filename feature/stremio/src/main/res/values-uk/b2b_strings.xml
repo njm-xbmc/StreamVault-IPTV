@@ -4,4 +4,5 @@
     <string name="b2b_play_now">Дивитися зараз</string>
     <string name="b2b_play_now_finding">Пошук найкращого посилання…</string>
     <string name="b2b_play_now_none">Не знайдено посилання для відтворення. Виберіть посилання зі списку.</string>
+    <string name="b2b_score_points">%1$s бал.</string>
 </resources>

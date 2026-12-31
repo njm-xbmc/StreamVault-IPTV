@@ -4,4 +4,5 @@
     <string name="b2b_play_now">Spela nu</string>
     <string name="b2b_play_now_finding">Letar efter den bästa länken…</string>
     <string name="b2b_play_now_none">Ingen spelbar länk hittades. Välj en i listan.</string>
+    <string name="b2b_score_points">%1$s p</string>
 </resources>

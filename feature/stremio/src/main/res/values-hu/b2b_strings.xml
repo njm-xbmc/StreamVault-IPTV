@@ -4,4 +4,5 @@
     <string name="b2b_play_now">Lejátszás most</string>
     <string name="b2b_play_now_finding">A legjobb link keresése…</string>
     <string name="b2b_play_now_none">Nem található lejátszható link. Válassz egyet a listából.</string>
+    <string name="b2b_score_points">%1$s pont</string>
 </resources>

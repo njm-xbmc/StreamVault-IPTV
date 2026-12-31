@@ -4,4 +4,5 @@
     <string name="b2b_play_now">تشغيل الآن</string>
     <string name="b2b_play_now_finding">جارٍ البحث عن أفضل رابط…</string>
     <string name="b2b_play_now_none">لم يُعثر على رابط قابل للتشغيل. اختر رابطًا من القائمة.</string>
+    <string name="b2b_score_points">%1$s نقطة</string>
 </resources>

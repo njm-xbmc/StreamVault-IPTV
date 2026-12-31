@@ -4,4 +4,5 @@
     <string name="b2b_play_now">अभी चलाएँ</string>
     <string name="b2b_play_now_finding">सबसे अच्छा लिंक खोजा जा रहा है…</string>
     <string name="b2b_play_now_none">चलाने योग्य कोई लिंक नहीं मिला। सूची में से एक चुनें।</string>
+    <string name="b2b_score_points">%1$s अंक</string>
 </resources>

@@ -597,6 +597,7 @@ private fun StremioItemDetailContent(
                                     overflow = TextOverflow.Ellipsis
                                 )
                             }
+                            B2BStreamScore(stream)
                             if (!canPlay && externalUrl == null) {
                                 Text(
                                     unsupportedStreamLabel(stream),

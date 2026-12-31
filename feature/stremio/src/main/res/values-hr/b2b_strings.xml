@@ -4,4 +4,5 @@
     <string name="b2b_play_now">Reproduciraj sada</string>
     <string name="b2b_play_now_finding">Traži se najbolja poveznica…</string>
     <string name="b2b_play_now_none">Nije pronađena poveznica za reprodukciju. Odaberite jednu s popisa.</string>
+    <string name="b2b_score_points">%1$s bod.</string>
 </resources>

@@ -4,4 +4,5 @@
     <string name="b2b_play_now">立即播放</string>
     <string name="b2b_play_now_finding">正在尋找最佳連結…</string>
     <string name="b2b_play_now_none">找不到可播放的連結。請從清單中選擇一個。</string>
+    <string name="b2b_score_points">%1$s 分</string>
 </resources>

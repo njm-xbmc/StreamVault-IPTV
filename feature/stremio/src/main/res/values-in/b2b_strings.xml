@@ -4,4 +4,5 @@
     <string name="b2b_play_now">Putar sekarang</string>
     <string name="b2b_play_now_finding">Mencari tautan terbaik…</string>
     <string name="b2b_play_now_none">Tidak ada tautan yang dapat diputar. Pilih salah satu dari daftar.</string>
+    <string name="b2b_score_points">%1$s poin</string>
 </resources>

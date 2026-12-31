@@ -380,7 +380,7 @@ class StremioItemDetailViewModel @Inject constructor(
                     if (generation == streamGeneration) {
                         _state.update {
                             it.copy(
-                                streams = progress.results,
+                                streams = b2bOrder(progress.results),
                                 streamFailures = progress.failures,
                                 streamCandidateCount = progress.candidateCount,
                                 streamProviderOrder = progress.completedAddonIds
@@ -392,7 +392,7 @@ class StremioItemDetailViewModel @Inject constructor(
                     _state.update {
                         it.copy(
                             streamsLoading = false,
-                            streams = result.results,
+                            streams = b2bOrder(result.results),
                             streamFailures = result.failures,
                             streamCandidateCount = result.candidateCount,
                             streamProviderOrder = result.completedAddonIds
@@ -457,10 +457,10 @@ class StremioItemDetailViewModel @Inject constructor(
                         _state.update { state ->
                             val providerOrder = state.streamProviderOrder.ifEmpty { progress.completedAddonIds }
                             state.copy(
-                                streams = orderResourcesByProvider(
+                                streams = b2bOrder(orderResourcesByProvider(
                                     state.streams.filterNot { it.source.addonId == addonId } + progress.results,
                                     providerOrder
-                                ),
+                                )),
                                 streamFailures = orderFailuresByProvider(
                                     state.streamFailures.filterNot { it.source.addonId == addonId } + progress.failures,
                                     providerOrder
@@ -476,10 +476,10 @@ class StremioItemDetailViewModel @Inject constructor(
                         val providerOrder = state.streamProviderOrder.ifEmpty { result.completedAddonIds }
                         state.copy(
                             streamsLoading = false,
-                            streams = orderResourcesByProvider(
+                            streams = b2bOrder(orderResourcesByProvider(
                                 state.streams.filterNot { it.source.addonId == addonId } + result.results,
                                 providerOrder
-                            ),
+                            )),
                             streamFailures = orderFailuresByProvider(
                                 state.streamFailures.filterNot { it.source.addonId == addonId } + result.failures,
                                 providerOrder
@@ -642,6 +642,21 @@ class StremioItemDetailViewModel @Inject constructor(
         }
     }
 
+    /**
+     * B2B: every add-on's links in one list, highest score first by the panel's scoring (a direct link before a
+     * torrent), so the top link is the one Play now plays. Equal scores keep the add-ons' order.
+     */
+    private fun b2bOrder(
+        values: List<com.streamvault.domain.model.stremio.StremioAttributedResource<StremioStream>>
+    ): List<com.streamvault.domain.model.stremio.StremioAttributedResource<StremioStream>> {
+        val score = com.streamvault.domain.b2b.B2BManaged.score ?: return values
+        return values.withIndex().sortedWith(
+            compareByDescending<IndexedValue<com.streamvault.domain.model.stremio.StremioAttributedResource<StremioStream>>> {
+                b2bPoints(it.value.resource, score)
+            }.thenBy { it.index }
+        ).map { it.value }
+    }
+
     private fun <T> orderResourcesByProvider(
         values: List<com.streamvault.domain.model.stremio.StremioAttributedResource<T>>,
         providerOrder: List<Long>
@@ -701,3 +716,8 @@ internal fun StremioStream.canDownloadAsSingleFile(): Boolean {
             File(name).extension.equals("m3u", ignoreCase = true)
     }
 }
+
+/** B2B: a link's place by the panel's scoring (direct links before torrents); the same rule Play now uses. */
+internal fun b2bPoints(stream: StremioStream, score: (String) -> Int): Int =
+    score(listOfNotNull(stream.name, stream.title, stream.description).joinToString(" ")) +
+        if (stream.kind == com.streamvault.domain.model.stremio.StremioStreamKind.DIRECT) 1_000_000 else 0

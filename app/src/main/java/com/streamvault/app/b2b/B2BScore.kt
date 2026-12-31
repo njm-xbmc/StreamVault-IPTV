@@ -13,7 +13,7 @@ object B2BScore {
             Regex("(?<![a-z0-9])${Regex.escape(word)}(?![a-z0-9])") else null
         fun foundIn(text: String) = re?.containsMatchIn(text) ?: text.contains(word)
     }
-    private class Rule(val words: List<Word>, val points: Int)
+    private class Rule(val name: String, val words: List<Word>, val points: Int)
 
     @Volatile private var source: String? = null
     @Volatile private var rules: List<Rule> = emptyList()
@@ -34,8 +34,15 @@ object B2BScore {
             val o = a.optJSONObject(i) ?: return@mapNotNull null
             val m = o.optJSONArray("match") ?: return@mapNotNull null
             val words = (0 until m.length()).map { m.optString(it).trim().lowercase() }.filter { it.isNotEmpty() }.map(::Word)
-            if (words.isEmpty()) null else Rule(words, o.optInt("points"))
+            if (words.isEmpty()) null else Rule(o.optString("name"), words, o.optInt("points"))
         }
+    }
+
+    /** The panel's points for [text] and the names of the rules that gave them (shown beside each link). */
+    fun info(text: String): Pair<Int, List<String>> {
+        val t = text.lowercase()
+        val hit = current().filter { r -> r.words.any { it.foundIn(t) } }
+        return hit.sumOf { it.points } to hit.map { it.name }.filter { it.isNotBlank() }
     }
 
     /** Points from the panel's rules, times ten, plus a quality bonus (0–4) that only breaks ties. */

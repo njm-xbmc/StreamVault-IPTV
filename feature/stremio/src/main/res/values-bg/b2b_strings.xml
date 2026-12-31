@@ -4,4 +4,5 @@
     <string name="b2b_play_now">Пусни сега</string>
     <string name="b2b_play_now_finding">Търси се най-добрата връзка…</string>
     <string name="b2b_play_now_none">Не е намерена връзка за пускане. Изберете от списъка.</string>
+    <string name="b2b_score_points">%1$s т.</string>
 </resources>

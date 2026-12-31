@@ -4,4 +4,5 @@
     <string name="b2b_play_now">Main sekarang</string>
     <string name="b2b_play_now_finding">Mencari pautan terbaik…</string>
     <string name="b2b_play_now_none">Tiada pautan boleh dimainkan ditemui. Pilih satu daripada senarai.</string>
+    <string name="b2b_score_points">%1$s mata</string>
 </resources>
