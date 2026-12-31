@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B2B STREAMVAULT: Play now. -->
+<resources>
+    <string name="b2b_play_now">I-play ngayon</string>
+    <string name="b2b_play_now_finding">Hinahanap ang pinakamagandang link…</string>
+    <string name="b2b_play_now_none">Walang nahanap na link na mape-play. Pumili mula sa listahan.</string>
+</resources>

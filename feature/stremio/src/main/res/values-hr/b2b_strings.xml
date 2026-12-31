@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B2B STREAMVAULT: Play now. -->
+<resources>
+    <string name="b2b_play_now">Reproduciraj sada</string>
+    <string name="b2b_play_now_finding">Traži se najbolja poveznica…</string>
+    <string name="b2b_play_now_none">Nije pronađena poveznica za reprodukciju. Odaberite jednu s popisa.</string>
+</resources>

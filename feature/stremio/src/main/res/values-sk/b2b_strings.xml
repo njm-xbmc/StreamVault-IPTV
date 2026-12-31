@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B2B STREAMVAULT: Play now. -->
+<resources>
+    <string name="b2b_play_now">Prehrať hneď</string>
+    <string name="b2b_play_now_finding">Hľadá sa najlepší odkaz…</string>
+    <string name="b2b_play_now_none">Nenašiel sa prehrateľný odkaz. Vyberte jeden zo zoznamu.</string>
+</resources>

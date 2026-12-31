@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B2B STREAMVAULT: Play now. -->
+<resources>
+    <string name="b2b_play_now">پخش فوری</string>
+    <string name="b2b_play_now_finding">در حال یافتن بهترین پیوند…</string>
+    <string name="b2b_play_now_none">پیوند قابل پخشی پیدا نشد. یکی را از فهرست انتخاب کنید.</string>
+</resources>

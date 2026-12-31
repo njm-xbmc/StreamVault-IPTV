@@ -90,6 +90,21 @@ object B2B {
         }.getOrNull()
     }
 
+    /** Sends JSON to the panel's Nuvio plugin API (plugin health, test results). */
+    suspend fun nuvioPost(query: Map<String, String>, body: JSONObject): Boolean = withContext(Dispatchers.IO) {
+        val c = config ?: return@withContext false
+        val base = "${c.url}/api/nuvio.php".toHttpUrlOrNull() ?: return@withContext false
+        val url = base.newBuilder().apply {
+            query.forEach { (k, v) -> addQueryParameter(k, v) }
+            user?.let { addQueryParameter("login", it) }
+            pass?.let { addQueryParameter("lpass", it) }
+        }.build()
+        runCatching {
+            http.newCall(Request.Builder().url(url).header("X-Forge-Key", c.key)
+                .post(body.toString().toRequestBody("application/json".toMediaType())).build()).execute().use { it.isSuccessful }
+        }.getOrDefault(false)
+    }
+
     internal val pass: String? get() = if (::app.isInitialized) prefs.getString("pass", null) else null
 
     fun init(context: Context) {
@@ -97,6 +112,7 @@ object B2B {
         if (!enabled) return
         com.streamvault.domain.b2b.B2BManaged.locked = true
         com.streamvault.domain.b2b.B2BManaged.signOut = { signOut() }
+        com.streamvault.domain.b2b.B2BManaged.score = B2BScore::of
         // Set before the first screen: a line without movies/series opens the add-ons' ones (see B2BSync).
         com.streamvault.domain.b2b.B2BManaged.addonVodOnly =
             app.getSharedPreferences("b2b_sync", Context.MODE_PRIVATE).getBoolean("addon_vod_only", false)
@@ -179,7 +195,7 @@ object B2B {
     private fun keep(j: JSONObject) {
         // Only what the app uses is kept (the panel also sends things meant for its other apps).
         val keep = JSONObject()
-        for (k in listOf("server", "type", "name", "epg", "extras", "vod", "live_addons", "tmdb", "account")) {
+        for (k in listOf("server", "type", "name", "epg", "extras", "vod", "live_addons", "tmdb", "score", "account")) {
             if (j.has(k)) keep.put(k, j.get(k))
         }
         prefs.edit().putString("payload", keep.toString()).apply()

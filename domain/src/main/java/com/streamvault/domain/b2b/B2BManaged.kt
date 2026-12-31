@@ -18,4 +18,15 @@ object B2BManaged {
     /** Signs out of the panel (Settings → Sources); set by the app. */
     @Volatile
     var signOut: (() -> Unit)? = null
+
+    /**
+     * The panel's stream scoring (STREAMVAULT app page): points for a stream's name and description, higher is better.
+     * Used to pick the best link for Play now and to order the plugins' links. Set by the app.
+     */
+    @Volatile
+    var score: ((String) -> Int)? = null
+
+    /** Starts the provider's plugins looking for a title's links as soon as it opens (type, video id). Set by the app. */
+    @Volatile
+    var prefetch: ((String, String) -> Unit)? = null
 }

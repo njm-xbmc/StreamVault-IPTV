@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B2B STREAMVAULT: Play now. -->
+<resources>
+    <string name="b2b_play_now">Αναπαραγωγή τώρα</string>
+    <string name="b2b_play_now_finding">Αναζήτηση του καλύτερου συνδέσμου…</string>
+    <string name="b2b_play_now_none">Δεν βρέθηκε σύνδεσμος για αναπαραγωγή. Επιλέξτε έναν από τη λίστα.</string>
+</resources>

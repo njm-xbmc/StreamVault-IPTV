@@ -117,6 +117,29 @@ internal fun StremioItemDetailScreen(
             }
         )
     }
+    // B2B Play now: once the links are in, the best one by the panel's scoring plays (a direct link before a torrent).
+    LaunchedEffect(state.autoPlayVideoId, state.streamsLoading, state.streams.size) {
+        val pending = state.autoPlayVideoId ?: return@LaunchedEffect
+        if (state.streamsLoading || pending != state.requestedVideoId) return@LaunchedEffect
+        val score = com.streamvault.domain.b2b.B2BManaged.score
+        val best = state.streams.mapIndexedNotNull { index, attributed ->
+            val stream = attributed.resource
+            val prepared = runCatching { serviceViewModel.prepare(stream) }.getOrNull() ?: stream
+            val handoff = buildHandoff(state, attributed.source.installFingerprint, prepared, pending) ?: return@mapIndexedNotNull null
+            val text = listOfNotNull(stream.name, stream.title, stream.description).joinToString(" ")
+            val points = (score?.invoke(text) ?: 0) + if (prepared.kind == StremioStreamKind.DIRECT) 1_000_000 else 0
+            Triple(index, handoff, points)
+        }.maxWithOrNull(compareBy<Triple<Int, StremioPlayerHandoff, Int>> { it.third }.thenByDescending { it.first })
+        if (best != null) {
+            viewModel.autoPlayHandled(failed = false)
+            onPlay(best.second)
+        } else {
+            viewModel.autoPlayHandled(failed = true)
+        }
+    }
+    val movieVideoId = if (state.preview.type == StremioMediaType.TV || state.metadata?.isLive == true) state.preview.id
+        else state.metadata?.defaultVideoId ?: state.preview.id
+    val onPlayNow: (() -> Unit)? = if (com.streamvault.domain.b2b.B2BManaged.locked) ({ viewModel.playNow(movieVideoId) }) else null
     scaffold(
         AppDestination.Addons,
         state.displayName,
@@ -140,7 +163,8 @@ internal fun StremioItemDetailScreen(
             onRetryAddon = viewModel::retryStreamsForAddon,
             onDownload = viewModel::enqueueDownload,
             onPlay = onPlay,
-            prepareStream = { serviceState; serviceViewModel.prepare(it) }
+            prepareStream = { serviceState; serviceViewModel.prepare(it) },
+            onPlayNow = onPlayNow
         )
       } else {
         Row(
@@ -176,7 +200,8 @@ internal fun StremioItemDetailScreen(
             onRetryAddon = viewModel::retryStreamsForAddon,
             onDownload = viewModel::enqueueDownload,
             onPlay = onPlay,
-            prepareStream = { serviceState; serviceViewModel.prepare(it) }
+            prepareStream = { serviceState; serviceViewModel.prepare(it) },
+            onPlayNow = onPlayNow
         )
       }
     }
@@ -197,7 +222,8 @@ private fun StremioItemDetailContent(
     onRetryAddon: (Long) -> Unit,
     onDownload: (com.streamvault.domain.model.stremio.StremioAddonSource, StremioStream, String) -> Unit,
     onPlay: (StremioPlayerHandoff) -> Unit,
-    prepareStream: (StremioStream) -> StremioStream?
+    prepareStream: (StremioStream) -> StremioStream?,
+    onPlayNow: (() -> Unit)? = null
 ) {
     val uriHandler = LocalUriHandler.current
     var externalFailed by remember { mutableStateOf(false) }
@@ -281,12 +307,37 @@ private fun StremioItemDetailContent(
                             runCatching { findStreamsFocus.requestFocus() }
                         }
                     }
-                    TvPrimaryButton(
-                        onClick = onLoadMovieStreams,
-                        modifier = Modifier.focusRequester(findStreamsFocus),
-                        enabled = !state.replayOriginUnavailable
-                    ) {
-                        Text(stringResource(R.string.stremio_item_find_streams))
+                    if (onPlayNow != null) {
+                        // B2B: Play now is the primary action (best link by the panel's scoring); Find streams lists them.
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                TvPrimaryButton(
+                                    onClick = onPlayNow,
+                                    modifier = Modifier.focusRequester(findStreamsFocus),
+                                    enabled = !state.replayOriginUnavailable && state.autoPlayVideoId == null
+                                ) {
+                                    Text(stringResource(if (state.autoPlayVideoId != null) R.string.b2b_play_now_finding else R.string.b2b_play_now))
+                                }
+                                TvButton(onClick = onLoadMovieStreams, enabled = !state.replayOriginUnavailable) {
+                                    Text(stringResource(R.string.stremio_item_find_streams))
+                                }
+                            }
+                            if (state.autoPlayFailed) {
+                                Text(
+                                    stringResource(R.string.b2b_play_now_none),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = AppColors.TextSecondary
+                                )
+                            }
+                        }
+                    } else {
+                        TvPrimaryButton(
+                            onClick = onLoadMovieStreams,
+                            modifier = Modifier.focusRequester(findStreamsFocus),
+                            enabled = !state.replayOriginUnavailable
+                        ) {
+                            Text(stringResource(R.string.stremio_item_find_streams))
+                        }
                     }
                 }
             }

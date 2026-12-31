@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B2B STREAMVAULT: Play now. -->
+<resources>
+    <string name="b2b_play_now">Putar sekarang</string>
+    <string name="b2b_play_now_finding">Mencari tautan terbaik…</string>
+    <string name="b2b_play_now_none">Tidak ada tautan yang dapat diputar. Pilih salah satu dari daftar.</string>
+</resources>

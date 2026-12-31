@@ -70,7 +70,11 @@ data class StremioItemDetailState(
     val isEnqueueingDownload: Boolean = false,
     val downloadMessage: StremioDownloadMessage? = null,
     /** True while stream resolution is held back until the parental PIN is entered. */
-    val parentalPinRequired: Boolean = false
+    val parentalPinRequired: Boolean = false,
+    /** B2B: Play now was pressed for this video: its best link plays once the links are in. */
+    val autoPlayVideoId: String? = null,
+    /** B2B: Play now found no link it could play. */
+    val autoPlayFailed: Boolean = false
 ) {
     val displayName: String get() = metadata?.name ?: preview.name
     val displayPoster: String? get() = metadata?.poster ?: preview.poster
@@ -127,6 +131,10 @@ class StremioItemDetailViewModel @Inject constructor(
 
     init {
         loadMetadata()
+        // B2B: the provider's plugins start looking for a movie's links as soon as it opens.
+        if (type == StremioMediaType.MOVIE && exactId.isNotBlank() && contentAccess.canAccessContentNow()) {
+            runCatching { com.streamvault.domain.b2b.B2BManaged.prefetch?.invoke(type.typeName, exactId) }
+        }
         viewModelScope.launch {
             parentalAccess.relockGeneration.collect { generation ->
                 if (generation != seenRelockGeneration) {
@@ -337,6 +345,8 @@ class StremioItemDetailViewModel @Inject constructor(
             it.copy(
                 requestedVideoId = videoId,
                 selectedVideo = selectedVideo,
+                autoPlayVideoId = null,
+                autoPlayFailed = false,
                 streamsLoading = true,
                 streamError = null,
                 streams = emptyList(),
@@ -399,6 +409,18 @@ class StremioItemDetailViewModel @Inject constructor(
                 }
             }
         }
+    }
+
+    /** B2B: find the links for [videoId] and play the best one (the panel's scoring) once they're in. */
+    fun playNow(videoId: String) {
+        loadStreams(videoId)
+        if (_state.value.requestedVideoId == videoId) {
+            _state.update { it.copy(autoPlayVideoId = videoId, autoPlayFailed = false) }
+        }
+    }
+
+    fun autoPlayHandled(failed: Boolean) {
+        _state.update { it.copy(autoPlayVideoId = null, autoPlayFailed = failed) }
     }
 
     fun clearSelectedEpisode() {

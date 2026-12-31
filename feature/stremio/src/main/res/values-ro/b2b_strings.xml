@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B2B STREAMVAULT: Play now. -->
+<resources>
+    <string name="b2b_play_now">Redă acum</string>
+    <string name="b2b_play_now_finding">Se caută cel mai bun link…</string>
+    <string name="b2b_play_now_none">Nu s-a găsit niciun link redabil. Alege unul din listă.</string>
+</resources>

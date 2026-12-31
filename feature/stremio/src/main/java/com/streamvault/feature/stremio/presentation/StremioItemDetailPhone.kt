@@ -107,6 +107,7 @@ internal fun StremioItemDetailPhone(
     onPlay: (StremioPlayerHandoff) -> Unit,
     prepareStream: (StremioStream) -> StremioStream?,
     modifier: Modifier = Modifier,
+    onPlayNow: (() -> Unit)? = null,
 ) {
     val spacing = LocalAppSpacing.current
     val inner = stremioPhoneInnerGutter()
@@ -314,7 +315,35 @@ internal fun StremioItemDetailPhone(
         }
 
         // The one primary action: Find streams, for a movie or live item. A series has episode rows instead.
-        if (isMovieFlow) {
+        if (isMovieFlow && onPlayNow != null) {
+            // B2B: Play now plays the best link by the panel's scoring; Find streams lists them all.
+            item(key = "play-now") {
+                StremioPhonePrimaryButton(
+                    label = stringResource(if (state.autoPlayVideoId != null) R.string.b2b_play_now_finding else R.string.b2b_play_now),
+                    onClick = onPlayNow,
+                    enabled = !state.replayOriginUnavailable && state.autoPlayVideoId == null,
+                    leadingIcon = Icons.Filled.PlayArrow,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+            item(key = "find-streams") {
+                StremioPhoneSecondaryButton(
+                    label = stringResource(R.string.stremio_item_find_streams),
+                    onClick = onLoadMovieStreams,
+                    enabled = !state.replayOriginUnavailable,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+            if (state.autoPlayFailed) {
+                item(key = "play-now-none") {
+                    Text(
+                        stringResource(R.string.b2b_play_now_none),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = BrowseColors.TextSecondary,
+                    )
+                }
+            }
+        } else if (isMovieFlow) {
             item(key = "find-streams") {
                 StremioPhonePrimaryButton(
                     label = stringResource(R.string.stremio_item_find_streams),

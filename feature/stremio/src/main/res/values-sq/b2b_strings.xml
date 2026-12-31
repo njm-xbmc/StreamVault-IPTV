@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B2B STREAMVAULT: Play now. -->
+<resources>
+    <string name="b2b_play_now">Luaj tani</string>
+    <string name="b2b_play_now_finding">Po kërkohet lidhja më e mirë…</string>
+    <string name="b2b_play_now_none">Nuk u gjet asnjë lidhje që mund të luhet. Zgjidhni një nga lista.</string>
+</resources>
