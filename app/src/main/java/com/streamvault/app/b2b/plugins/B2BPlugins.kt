@@ -44,7 +44,7 @@ class B2BPlugins @Inject constructor(
     @param:ApplicationContext private val context: Context,
     private val runtime: PluginRuntime,
 ) {
-    data class Scraper(val id: String, val name: String, val url: String, val types: Set<String>)
+    data class Scraper(val id: String, val name: String, val url: String, val types: Set<String>, val points: Int = 0)
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val prefs by lazy { context.getSharedPreferences("b2b_plugins", Context.MODE_PRIVATE) }
@@ -105,7 +105,7 @@ class B2BPlugins @Inject constructor(
                     val s = given.optJSONObject(k) ?: continue
                     val url = s.optString("file")
                     if (!url.startsWith("http")) continue
-                    list += Scraper(s.optString("id").ifBlank { url }, s.optString("name").ifBlank { "Plugin" }, url, types(s.optJSONArray("types")))
+                    list += Scraper(s.optString("id").ifBlank { url }, s.optString("name").ifBlank { "Plugin" }, url, types(s.optJSONArray("types")), s.optInt("points"))
                 }
             } else {
                 // A repo the panel couldn't read itself: the app reads its manifest.
@@ -265,7 +265,13 @@ class B2BPlugins @Inject constructor(
                             runtime.executePlugin(code, tmdb, mediaType, season, episode, s.id)
                         }
                         if (list == null) { result = "timeout"; "timed out" } else {
-                            list.forEach { run.found += i to it.copy(provider = s.name) }
+                            list.forEach {
+                                // The plugin's own points (Nuvio tab) go with each link it gave.
+                                val pp = com.streamvault.app.b2b.B2BScore.pluginPoints
+                                if (pp.size > 5000) pp.clear()
+                                if (it.url.startsWith("http")) pp[it.url] = s.name to s.points
+                                run.found += i to it.copy(provider = s.name)
+                            }
                             links = list.count { it.url.startsWith("http") }
                             result = if (links > 0) "ok" else "empty"
                             "${list.size} links"
@@ -355,7 +361,7 @@ class B2BPlugins @Inject constructor(
 
     /** The panel's stream scoring, on what the app will show for the link (provider, quality, title, size). */
     private fun score(r: LocalScraperResult): Int = com.streamvault.app.b2b.B2BScore.of(
-        listOfNotNull(r.provider, r.quality, r.title, r.name, r.size, r.language).joinToString(" "))
+        listOfNotNull(r.provider, r.quality, r.title, r.name, r.size, r.language).joinToString(" "), r.url)
 
     /** A title opened: the plugins start looking straight away, so Find streams / Play now has links sooner. */
     fun prefetch(type: String, id: String) {
@@ -394,7 +400,7 @@ class B2BPlugins @Inject constructor(
 
     private fun save() {
         val a = JSONArray()
-        scrapers.forEach { a.put(JSONObject().put("id", it.id).put("name", it.name).put("url", it.url).put("types", JSONArray(it.types.toList()))) }
+        scrapers.forEach { a.put(JSONObject().put("id", it.id).put("name", it.name).put("url", it.url).put("types", JSONArray(it.types.toList())).put("points", it.points)) }
         prefs.edit().putString("list", a.toString()).apply()
     }
 
@@ -402,7 +408,7 @@ class B2BPlugins @Inject constructor(
         val a = JSONArray(prefs.getString("list", "[]"))
         (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            Scraper(o.optString("id"), o.optString("name"), o.optString("url"), types(o.optJSONArray("types")))
+            Scraper(o.optString("id"), o.optString("name"), o.optString("url"), types(o.optJSONArray("types")), o.optInt("points"))
         }
     }.getOrDefault(emptyList())
 

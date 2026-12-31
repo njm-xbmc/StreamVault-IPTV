@@ -24,13 +24,16 @@ object B2BManaged {
      * Used to pick the best link for Play now and to order the plugins' links. Set by the app.
      */
     @Volatile
-    var score: ((String) -> Int)? = null
+    var score: ((String, String?) -> Int)? = null
 
     /** Starts the provider's plugins looking for a title's links as soon as it opens (type, video id). Set by the app. */
     @Volatile
     var prefetch: ((String, String) -> Unit)? = null
 
-    /** The panel's points for a stream and the names of the rules that gave them, to show beside each link. */
+    /**
+     * The panel's points for a stream (its text and link) and the names of the rules that gave them, to show beside
+     * each link. A plugin's own points (Nuvio tab) count too, by the link it gave.
+     */
     @Volatile
-    var scoreInfo: ((String) -> Pair<Int, List<String>>)? = null
+    var scoreInfo: ((String, String?) -> Pair<Int, List<String>>)? = null
 }

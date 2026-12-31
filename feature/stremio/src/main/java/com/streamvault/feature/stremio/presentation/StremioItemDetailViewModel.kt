@@ -718,6 +718,6 @@ internal fun StremioStream.canDownloadAsSingleFile(): Boolean {
 }
 
 /** B2B: a link's place by the panel's scoring (direct links before torrents); the same rule Play now uses. */
-internal fun b2bPoints(stream: StremioStream, score: (String) -> Int): Int =
-    score(listOfNotNull(stream.name, stream.title, stream.description).joinToString(" ")) +
+internal fun b2bPoints(stream: StremioStream, score: (String, String?) -> Int): Int =
+    score(listOfNotNull(stream.name, stream.title, stream.description).joinToString(" "), stream.url) +
         if (stream.kind == com.streamvault.domain.model.stremio.StremioStreamKind.DIRECT) 1_000_000 else 0

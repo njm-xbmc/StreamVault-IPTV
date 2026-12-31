@@ -112,8 +112,8 @@ object B2B {
         if (!enabled) return
         com.streamvault.domain.b2b.B2BManaged.locked = true
         com.streamvault.domain.b2b.B2BManaged.signOut = { signOut() }
-        com.streamvault.domain.b2b.B2BManaged.score = B2BScore::of
-        com.streamvault.domain.b2b.B2BManaged.scoreInfo = B2BScore::info
+        com.streamvault.domain.b2b.B2BManaged.score = { text, url -> B2BScore.of(text, url) }
+        com.streamvault.domain.b2b.B2BManaged.scoreInfo = { text, url -> B2BScore.info(text, url) }
         // Set before the first screen: a line without movies/series opens the add-ons' ones (see B2BSync).
         com.streamvault.domain.b2b.B2BManaged.addonVodOnly =
             app.getSharedPreferences("b2b_sync", Context.MODE_PRIVATE).getBoolean("addon_vod_only", false)

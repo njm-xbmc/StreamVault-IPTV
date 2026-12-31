@@ -39,16 +39,22 @@ object B2BScore {
     }
 
     /** The panel's points for [text] and the names of the rules that gave them (shown beside each link). */
-    fun info(text: String): Pair<Int, List<String>> {
+    fun info(text: String, url: String? = null): Pair<Int, List<String>> {
         val t = text.lowercase()
         val hit = current().filter { r -> r.words.any { it.foundIn(t) } }
-        return hit.sumOf { it.points } to hit.map { it.name }.filter { it.isNotBlank() }
+        val plugin = url?.let { pluginPoints[it] }?.takeIf { it.second != 0 }
+        return (hit.sumOf { it.points } + (plugin?.second ?: 0)) to
+            (hit.map { it.name }.filter { it.isNotBlank() } + listOfNotNull(plugin?.first))
     }
 
+    /** Links the plugins gave, with the plugin's name and its own points from the panel (Nuvio tab). */
+    val pluginPoints = java.util.concurrent.ConcurrentHashMap<String, Pair<String, Int>>()
+
     /** Points from the panel's rules, times ten, plus a quality bonus (0–4) that only breaks ties. */
-    fun of(text: String): Int {
+    fun of(text: String, url: String? = null): Int {
         val t = text.lowercase()
-        val points = current().sumOf { r -> if (r.words.any { it.foundIn(t) }) r.points else 0 }
+        val points = current().sumOf { r -> if (r.words.any { it.foundIn(t) }) r.points else 0 } +
+            (url?.let { pluginPoints[it]?.second } ?: 0)
         return points * 10 + quality(t)
     }
 

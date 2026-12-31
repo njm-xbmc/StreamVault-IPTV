@@ -126,8 +126,7 @@ internal fun StremioItemDetailScreen(
             val stream = attributed.resource
             val prepared = runCatching { serviceViewModel.prepare(stream) }.getOrNull() ?: stream
             val handoff = buildHandoff(state, attributed.source.installFingerprint, prepared, pending) ?: return@mapIndexedNotNull null
-            val text = listOfNotNull(stream.name, stream.title, stream.description).joinToString(" ")
-            val points = (score?.invoke(text) ?: 0) + if (prepared.kind == StremioStreamKind.DIRECT) 1_000_000 else 0
+            val points = if (score != null) b2bPoints(stream, score) else 0
             Triple(index, handoff, points)
         }.maxWithOrNull(compareBy<Triple<Int, StremioPlayerHandoff, Int>> { it.third }.thenByDescending { it.first })
         if (best != null) {

@@ -16,7 +16,7 @@ import com.streamvault.feature.stremio.R
 @Composable
 internal fun B2BStreamScore(stream: StremioStream) {
     val info = com.streamvault.domain.b2b.B2BManaged.scoreInfo ?: return
-    val (points, rules) = info(listOfNotNull(stream.name, stream.title, stream.description).joinToString(" "))
+    val (points, rules) = info(listOfNotNull(stream.name, stream.title, stream.description).joinToString(" "), stream.url)
     val signed = if (points > 0) "+$points" else points.toString()
     val label = stringResource(R.string.b2b_score_points, signed) + if (rules.isNotEmpty()) " · " + rules.joinToString(", ") else ""
     Text(
