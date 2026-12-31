@@ -40,4 +40,19 @@ object B2BManaged {
     /** Home's Play now: the movie (item id) whose best link plays as soon as its page opens. */
     @Volatile
     var playNowOnOpen: String? = null
+
+    /** The panel's badge pack (Nuvio / Fusion format): the badges for a stream's text, in the pack's order. */
+    @Volatile
+    var badges: (suspend (String) -> List<B2BBadge>)? = null
 }
+
+/** One badge from the panel's badge pack: a picture ([image] link or [imageBytes]) or a coloured text tag. */
+class B2BBadge(
+    val name: String,
+    val image: String?,
+    val imageBytes: ByteArray?,
+    /** ARGB, or null for none. */
+    val tagColor: Int?,
+    val textColor: Int?,
+    val borderColor: Int?,
+)

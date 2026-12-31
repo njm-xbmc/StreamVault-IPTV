@@ -662,6 +662,7 @@ internal fun StremioItemDetailPhone(
                                 )
                             }
                             B2BStreamScore(stream)
+                            B2BStreamBadges(stream, tv = false)
                             if (!canPlay && externalUrl == null) {
                                 Text(
                                     unsupportedStreamLabel(stream),

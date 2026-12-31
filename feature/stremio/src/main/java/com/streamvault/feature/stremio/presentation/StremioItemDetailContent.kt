@@ -604,6 +604,7 @@ private fun StremioItemDetailContent(
                                 )
                             }
                             B2BStreamScore(stream)
+                            B2BStreamBadges(stream, tv = true)
                             if (!canPlay && externalUrl == null) {
                                 Text(
                                     unsupportedStreamLabel(stream),
