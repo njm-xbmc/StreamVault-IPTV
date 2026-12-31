@@ -98,6 +98,7 @@ internal fun StremioItemDetailPhone(
     onToggleWatched: () -> Unit,
     onLoadMovieStreams: () -> Unit,
     onLoadEpisodeStreams: (String) -> Unit,
+    onPlayEpisodeNow: ((String) -> Unit)? = null,
     onClearSelectedEpisode: () -> Unit,
     onRetryAllStreams: (String) -> Unit,
     onRetryMetadata: () -> Unit,
@@ -514,7 +515,16 @@ internal fun StremioItemDetailPhone(
                                         )
                                     }
                                 }
-                                Icon(
+                                if (onPlayEpisodeNow != null) {
+                                    // B2B: plays the episode's best link straight away (the row lists its links).
+                                    TvIconButton(
+                                        onClick = { onPlayEpisodeNow(video.id) },
+                                        enabled = !state.replayOriginUnavailable,
+                                        modifier = Modifier.size(StremioPhoneTouchTarget),
+                                    ) {
+                                        Icon(Icons.Filled.PlayArrow, contentDescription = stringResource(R.string.b2b_play_now))
+                                    }
+                                } else Icon(
                                     Icons.Filled.PlayArrow,
                                     contentDescription = stringResource(R.string.stremio_item_play),
                                     modifier = Modifier.size(InlineIconSize),
@@ -535,6 +545,13 @@ internal fun StremioItemDetailPhone(
                             style = MaterialTheme.typography.titleSmall,
                             color = BrowseColors.TextPrimary,
                         )
+                        if (state.autoPlayVideoId != null || state.autoPlayFailed) {
+                            Text(
+                                stringResource(if (state.autoPlayVideoId != null) R.string.b2b_play_now_finding else R.string.b2b_play_now_none),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = BrowseColors.TextSecondary,
+                            )
+                        }
                         StremioPhoneSecondaryButton(
                             label = stringResource(
                                 if (state.preview.type == StremioMediaType.SERIES) R.string.stremio_item_change_episode

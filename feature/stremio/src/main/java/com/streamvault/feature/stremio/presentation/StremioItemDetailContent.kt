@@ -162,6 +162,7 @@ internal fun StremioItemDetailScreen(
             onToggleWatched = viewModel::toggleWatched,
             onLoadMovieStreams = { viewModel.loadStreams(if (state.preview.type == StremioMediaType.TV || state.metadata?.isLive == true) state.preview.id else state.metadata?.defaultVideoId ?: state.preview.id) },
             onLoadEpisodeStreams = viewModel::loadStreams,
+            onPlayEpisodeNow = if (com.streamvault.domain.b2b.B2BManaged.locked) viewModel::playNow else null,
             onClearSelectedEpisode = viewModel::clearSelectedEpisode,
             onRetryAllStreams = { videoId -> viewModel.loadStreams(videoId) },
             onRetryMetadata = viewModel::retryMetadata,
@@ -199,6 +200,7 @@ internal fun StremioItemDetailScreen(
             state = state,
             onLoadMovieStreams = { viewModel.loadStreams(if (state.preview.type == StremioMediaType.TV || state.metadata?.isLive == true) state.preview.id else state.metadata?.defaultVideoId ?: state.preview.id) },
             onLoadEpisodeStreams = viewModel::loadStreams,
+            onPlayEpisodeNow = if (com.streamvault.domain.b2b.B2BManaged.locked) viewModel::playNow else null,
             onClearSelectedEpisode = viewModel::clearSelectedEpisode,
             onRetryAllStreams = { videoId -> viewModel.loadStreams(videoId) },
             onRetryMetadata = viewModel::retryMetadata,
@@ -221,6 +223,7 @@ private fun StremioItemDetailContent(
     state: StremioItemDetailState,
     onLoadMovieStreams: () -> Unit,
     onLoadEpisodeStreams: (String) -> Unit,
+    onPlayEpisodeNow: ((String) -> Unit)? = null,
     onClearSelectedEpisode: () -> Unit,
     onRetryAllStreams: (String) -> Unit,
     onRetryMetadata: () -> Unit,
@@ -417,10 +420,16 @@ private fun StremioItemDetailContent(
                     state.videos.filter { state.preview.type != StremioMediaType.SERIES || selectedSeason == null || it.season == selectedSeason },
                     key = { "episode:${it.id}" }
                 ) { video ->
+                    // B2B: the episode opens its links; Play now beside it plays the best one straight away.
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
                     TvClickableSurface(
                         onClick = { onLoadEpisodeStreams(video.id) },
                         enabled = !state.replayOriginUnavailable,
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.weight(1f),
                         shape = ClickableSurfaceDefaults.shape(BrowseShapes.Panel),
                         colors = ClickableSurfaceDefaults.colors(
                             containerColor = AppColors.SurfaceElevated,
@@ -448,12 +457,19 @@ private fun StremioItemDetailContent(
                                     )
                                 }
                             }
-                            StatusPill(
+                            if (onPlayEpisodeNow == null) StatusPill(
                                 label = stringResource(R.string.stremio_item_play),
                                 containerColor = AppColors.BrandMuted,
                                 textStyle = LocalAppTypeTokens.current.labelReadable
                             )
                         }
+                    }
+                    if (onPlayEpisodeNow != null) {
+                        TvButton(
+                            onClick = { onPlayEpisodeNow(video.id) },
+                            enabled = !state.replayOriginUnavailable
+                        ) { Text(stringResource(R.string.b2b_play_now)) }
+                    }
                     }
                 }
             } else {
@@ -471,6 +487,13 @@ private fun StremioItemDetailContent(
                                 style = MaterialTheme.typography.titleSmall,
                                 color = AppColors.TextPrimary
                             )
+                            if (state.autoPlayVideoId != null || state.autoPlayFailed) {
+                                Text(
+                                    stringResource(if (state.autoPlayVideoId != null) R.string.b2b_play_now_finding else R.string.b2b_play_now_none),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = AppColors.TextSecondary
+                                )
+                            }
                         }
                         TvButton(onClick = {
                             selectedSeason = state.selectedVideo?.season ?: selectedSeason
