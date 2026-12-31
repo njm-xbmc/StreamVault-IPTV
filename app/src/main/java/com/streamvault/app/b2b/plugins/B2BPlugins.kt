@@ -6,7 +6,7 @@ import com.streamvault.app.b2b.B2B
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -60,8 +60,10 @@ class B2BPlugins @Inject constructor(
     private val results = ConcurrentHashMap<String, Pair<Long, String>>()
     private val tmdbIds = ConcurrentHashMap<String, String>()
 
-    @OptIn(ExperimentalCoroutinesApi::class)
-    private val pool = Dispatchers.IO.limitedParallelism(4)
+    // Plugins run on their own low-priority threads (as in ARVIO), away from playback and the UI.
+    private val pool = java.util.concurrent.Executors.newFixedThreadPool(6) { r ->
+        Thread(r, "b2b-plugin").apply { priority = Thread.MIN_PRIORITY; isDaemon = true }
+    }.asCoroutineDispatcher()
 
     val count: Int get() = scrapers.size
     val names: List<String> get() = scrapers.map { it.name }
@@ -173,7 +175,12 @@ class B2BPlugins @Inject constructor(
             path == "/manifest.json" -> manifest()
             path.startsWith("/stream/") -> {
                 val parts = path.removePrefix("/stream/").removeSuffix(".json").split("/", limit = 2)
-                if (parts.size == 2) streams(parts[0], URLDecoder.decode(parts[1], "UTF-8")) else null
+                if (parts.size != 2) null else try {
+                    streams(parts[0], URLDecoder.decode(parts[1], "UTF-8"))
+                } catch (e: Exception) {
+                    if (e is kotlinx.coroutines.CancellationException) throw e
+                    Log.w(TAG, "streams: ${e.message}"); "{\"streams\":[]}"
+                }
             }
             else -> null
         }
@@ -200,7 +207,18 @@ class B2BPlugins @Inject constructor(
         .put("idPrefixes", JSONArray(listOf("b2b:", "tt", "tmdb:")))
         .toString()
 
-    /** Streams for one title, as a Stremio stream response. Finishes within the app's 30-second add-on wait. */
+    /** One title's plugin run: shared by every request for that title while it runs. */
+    private class Run(val started: Long) {
+        val found = ConcurrentLinkedQueue<Pair<Int, LocalScraperResult>>()
+        val done = kotlinx.coroutines.CompletableDeferred<Unit>()
+        val report = ConcurrentLinkedQueue<String>()
+    }
+    private val runs = ConcurrentHashMap<String, Run>()
+
+    /**
+     * Streams for one title, as a Stremio stream response. The app gives an add-on 30 seconds, so this answers within
+     * [WAIT_MS] with what the plugins have found by then; slower plugins carry on, and their links are there on Retry.
+     */
     private suspend fun streams(type: String, id: String): String {
         val tv = type == "series" || type == "tv"
         val empty = "{\"streams\":[]}"
@@ -210,22 +228,52 @@ class B2BPlugins @Inject constructor(
         val mediaType = if (tv) "tv" else "movie"
         val todo = scrapers.filter { mediaType in it.types }
         if (todo.isEmpty()) return empty
-        val found = ConcurrentLinkedQueue<Pair<Int, LocalScraperResult>>()
-        withTimeoutOrNull(WAIT_MS) {
-            coroutineScope {
-                todo.mapIndexed { i, s ->
-                    async(pool) {
-                        val code = runCatching { file(s).readText() }.getOrNull() ?: return@async
-                        val list = runCatching {
+        val run = runs.compute(key) { _, old ->
+            if (old != null && System.currentTimeMillis() - old.started < PLUGIN_MS + 15_000) old else Run(System.currentTimeMillis()).also { start(it, key, id, todo, tmdb, mediaType, season, episode) }
+        }!!
+        withTimeoutOrNull(WAIT_MS) { run.done.await() }
+        return json(run)
+    }
+
+    private fun start(run: Run, key: String, id: String, todo: List<Scraper>, tmdb: String, mediaType: String, season: Int?, episode: Int?) {
+        scope.launch {
+            todo.mapIndexed { i, s ->
+                launch(pool) {
+                    val t0 = System.currentTimeMillis()
+                    val line = try {
+                        val code = file(s).readText()
+                        val list = withTimeoutOrNull(PLUGIN_MS) {
                             runtime.executePlugin(code, tmdb, mediaType, season, episode, s.id)
-                        }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it; Log.w(TAG, "${s.name}: ${it.message}") }
-                            .getOrNull().orEmpty()
-                        list.forEach { found += i to it.copy(provider = s.name) }
+                        }
+                        if (list == null) "timed out" else {
+                            list.forEach { run.found += i to it.copy(provider = s.name) }
+                            "${list.size} links"
+                        }
+                    } catch (e: Exception) {
+                        if (e is kotlinx.coroutines.CancellationException) throw e
+                        "failed: ${e::class.simpleName}: ${B2B.scrub(e.message).take(160)}"
                     }
-                }.awaitAll()
+                    run.report += "  ${s.name}: $line (${(System.currentTimeMillis() - t0) / 100 / 10.0}s)"
+                }
+            }.forEach { it.join() }
+            val json = json(run)
+            if (run.found.isNotEmpty()) results[key] = System.currentTimeMillis() to json
+            run.done.complete(Unit)
+            runs.remove(key, run)
+            // What each plugin did, on the panel's app log (STREAMVAULT app page), for a title with no links.
+            if (run.found.none { it.second.url.startsWith("http") }) {
+                runCatching {
+                    B2B.sendLog("B2B STREAMVAULT plugins for $id (TMDB $mediaType $tmdb" +
+                        (if (season != null) " S${season}E$episode" else "") + ")\n" +
+                        (if (B2B.tmdbKey.isEmpty()) "No TMDB key on the panel\n" else "") +
+                        run.report.joinToString("\n"))
+                }
             }
         }
-        val sorted = found.toList()
+    }
+
+    private fun json(run: Run): String {
+        val sorted = run.found.toList()
             .filter { it.second.url.startsWith("http") }
             .distinctBy { it.second.url }
             .sortedWith(if (byQuality) compareByDescending<Pair<Int, LocalScraperResult>> { rank(it.second) }.thenBy { it.first }
@@ -246,10 +294,7 @@ class B2BPlugins @Inject constructor(
                 .put("url", r.url)
                 .put("behaviorHints", hints))
         }
-        val json = JSONObject().put("streams", arr).toString()
-        // Only answers with streams are kept: a plugin that was slow this time gets another go.
-        if (arr.length() > 0) results[key] = System.currentTimeMillis() to json
-        return json
+        return JSONObject().put("streams", arr).toString()
     }
 
     /** TMDB id, season and episode for a stream id: "b2b:tv:123:1:2", "tt123:1:2", "tmdb:123:1:2". */
@@ -323,7 +368,8 @@ class B2BPlugins @Inject constructor(
     private companion object {
         const val TAG = "B2BPlugins"
         const val PORT = 11471
-        const val WAIT_MS = 24_000L
+        const val WAIT_MS = 22_000L
+        const val PLUGIN_MS = 45_000L
         const val CACHE_MS = 10 * 60_000L
     }
 }
