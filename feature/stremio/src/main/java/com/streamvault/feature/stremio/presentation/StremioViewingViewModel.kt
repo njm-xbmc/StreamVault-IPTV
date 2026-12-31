@@ -48,7 +48,7 @@ class StremioViewingViewModel @Inject constructor(
                     ViewingCard(addon.id, h, preview).takeIf { !gate.hidden && !gate.locked }
                 } }
                 mutableState.update { current -> current.copy(loading = true, failed = false,
-                    history = immediate.take(500), watching = immediate.distinctBy { it.history.viewingGroupKey() }
+                    history = immediate.filter { it.history.dismissedAtMs == 0L }.take(500), watching = immediate.distinctBy { it.history.viewingGroupKey() }
                             .filter { !it.history.watched && it.history.resumePositionMs > 0 && it.history.dismissedAtMs == 0L }.take(40)) }
                 try {
                     val enabled = installed.filter { it.enabled }.associateBy { it.installFingerprint() }
@@ -125,7 +125,7 @@ class StremioViewingViewModel @Inject constructor(
                             .forEach { releases += ReleaseCard(addon.id, meta.toPreview(), it) }
                     }
                     mutableState.value = ViewingState(watching = watching.take(40).map { it.copy(newEpisodes = counts[it.history.viewingGroupKey()] ?: 0) },
-                        history = history.filter { it.lastWatchedAt > 0L }.mapNotNull(::card).take(500), releases = releases.sortedBy { it.video.releaseInstant() }.take(200))
+                        history = history.filter { it.lastWatchedAt > 0L && it.dismissedAtMs == 0L }.mapNotNull(::card).take(500), releases = releases.sortedBy { it.video.releaseInstant() }.take(200))
                 } catch (cancel: CancellationException) { throw cancel
                 } catch (_: Exception) { mutableState.update { it.copy(loading = false, failed = true) } }
             }

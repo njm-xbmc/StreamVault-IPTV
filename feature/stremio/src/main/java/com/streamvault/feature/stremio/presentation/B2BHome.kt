@@ -117,6 +117,29 @@ internal fun B2BHomeScreen(
         }.distinctBy { it.second.id }.take(HERO_ITEMS)
     }
 
+    // A watching tile held down (or long-pressed on a phone): Details or Dismiss from the row.
+    var menuCard by remember { mutableStateOf<ViewingCard?>(null) }
+    menuCard?.let { card ->
+        com.streamvault.core.ui.components.dialogs.PremiumDialog(
+            title = card.preview.name,
+            onDismissRequest = { menuCard = null },
+            content = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TvPrimaryButton(onClick = { menuCard = null; onOpenItem(card.addonId, card.preview) }, modifier = Modifier.stremioPhoneTouchHeight()) {
+                        Text(stringResource(R.string.stremio_details))
+                    }
+                    TvButton(onClick = { menuCard = null; viewingViewModel.dismiss(card) }, modifier = Modifier.stremioPhoneTouchHeight()) {
+                        Text(stringResource(R.string.stremio_dismiss))
+                    }
+                }
+            },
+            footer = {
+                com.streamvault.core.ui.components.dialogs.PremiumDialogFooterButton(
+                    label = stringResource(R.string.stremio_cancel), onClick = { menuCard = null })
+            }
+        )
+    }
+
     scaffold(AppDestination.Home, title, null, true, false, false) {
         val heroFocus = remember { FocusRequester() }
         var heroIndex by remember { mutableIntStateOf(0) }
@@ -166,7 +189,8 @@ internal fun B2BHomeScreen(
                                 caption = card.history.title,
                                 progress = progress,
                                 phone = phone,
-                                onClick = { onOpenItem(card.addonId, card.preview) }
+                                onClick = { onOpenItem(card.addonId, card.preview) },
+                                onLongClick = { menuCard = card }
                             )
                         }
                     }
@@ -299,12 +323,14 @@ private fun B2BHomeRow(title: String, phone: Boolean, content: androidx.compose.
 }
 
 @Composable
-private fun B2BPosterTile(meta: StremioMetaPreview, caption: String, progress: Float?, phone: Boolean, onClick: () -> Unit) {
+private fun B2BPosterTile(meta: StremioMetaPreview, caption: String, progress: Float?, phone: Boolean, onClick: () -> Unit,
+    onLongClick: (() -> Unit)? = null) {
     val spacing = LocalAppSpacing.current
     val description = stringResource(R.string.stremio_catalog_item_a11y, meta.name, meta.releaseInfo.orEmpty())
     Column(Modifier.width(if (phone) 112.dp else 150.dp), verticalArrangement = Arrangement.spacedBy(spacing.xxs)) {
         TvClickableSurface(
             onClick = onClick,
+            onLongClick = onLongClick,
             modifier = Modifier.fillMaxWidth().semantics { contentDescription = description },
             shape = ClickableSurfaceDefaults.shape(BrowseShapes.Artwork)
         ) {
