@@ -23,8 +23,8 @@ internal fun AppTopLevelDestination.toAppRoute(): String = when (this) {
     AppTopLevelDestination.LIVE_TV -> Routes.LIVE_TV
     AppTopLevelDestination.SPORTS -> Routes.SPORTS
     // B2B STREAMVAULT: a line without movies and series opens the panel add-ons' ones (Extensions).
-    AppTopLevelDestination.MOVIES -> if (com.streamvault.domain.b2b.B2BManaged.locked && com.streamvault.domain.b2b.B2BManaged.addonVodOnly) Routes.ADDONS else Routes.MOVIES
-    AppTopLevelDestination.SERIES -> if (com.streamvault.domain.b2b.B2BManaged.locked && com.streamvault.domain.b2b.B2BManaged.addonVodOnly) Routes.ADDONS else Routes.SERIES
+    AppTopLevelDestination.MOVIES -> Routes.MOVIES
+    AppTopLevelDestination.SERIES -> Routes.SERIES
     AppTopLevelDestination.DOWNLOADS -> Routes.DOWNLOADS
     AppTopLevelDestination.GUIDE -> Routes.EPG
     AppTopLevelDestination.SEARCH -> Routes.SEARCH

@@ -118,6 +118,20 @@ class StremioCatalogBrowseViewModel @Inject constructor(
     private val unlockedGenreKeys = mutableSetOf<Pair<StremioCatalogRowKey, String>>()
     private var currentParentalState = StremioCatalogParentalState()
     private var seenRelockGeneration = parentalAccess.relockGeneration.value
+    // B2B: Movies and Series each show only their own type's catalogues (null = all, as in Extensions).
+    private var typeFilter: StremioMediaType? = null
+    private var lastAddons: List<StremioAddon>? = null
+    private var lastParental: StremioCatalogParentalState? = null
+
+    fun setTypeFilter(type: StremioMediaType?) {
+        if (type == typeFilter) return
+        typeFilter = type
+        _state.update { it.copy(selectedCatalogKey = null, selectionNotice = null) }
+        val addons = lastAddons ?: return
+        val parental = lastParental ?: return
+        viewModelScope.launch { refreshRows(addons, parental) }
+    }
+
     init {
         viewModelScope.launch {
             combine(repository.observeAddons(), parentalAccess.state, parentalAccess.relockGeneration) { addons, parental, generation ->
@@ -129,6 +143,8 @@ class StremioCatalogBrowseViewModel @Inject constructor(
                     unlockedCatalogKeys.clear()
                     unlockedGenreKeys.clear()
                 }
+                lastAddons = addons
+                lastParental = parental
                 refreshRows(addons, parental)
             }
         }
@@ -149,6 +165,7 @@ class StremioCatalogBrowseViewModel @Inject constructor(
                 } ?: return@addonLoop
                 manifest.catalogs.forEach catalogLoop@{ catalog ->
                     if (!addon.isCatalogEnabled(catalog.settingsKey)) return@catalogLoop
+                    typeFilter?.let { if (catalog.type != it) return@catalogLoop }
                     val key = StremioCatalogRowKey(addon.id, catalog.settingsKey)
                     val catalogAccess = parental.accessFor(catalog)
                     if (catalogAccess.hidden) return@catalogLoop

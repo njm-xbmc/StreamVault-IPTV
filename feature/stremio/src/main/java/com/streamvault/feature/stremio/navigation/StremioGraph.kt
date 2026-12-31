@@ -138,3 +138,49 @@ fun NavGraphBuilder.registerStremioGraph(
         )
     }
 }
+
+/**
+ * B2B STREAMVAULT: on a line without movies and series of its own, the Movies and Series tabs show the panel
+ * add-ons' catalogues of that type only (movies under Movies, series under Series), with Movies or Series selected
+ * in the menu. Extensions still shows every catalogue.
+ */
+@androidx.compose.runtime.Composable
+fun B2BVodBrowse(
+    series: Boolean,
+    navController: NavHostController,
+    actions: NavigationActions,
+    scaffold: StremioScaffoldContent
+) {
+    val addonsViewModel: AddonsViewModel = hiltViewModel()
+    val browseViewModel: StremioCatalogBrowseViewModel = hiltViewModel()
+    androidx.compose.runtime.LaunchedEffect(series) {
+        browseViewModel.setTypeFilter(
+            if (series) com.streamvault.domain.model.stremio.StremioMediaType.SERIES
+            else com.streamvault.domain.model.stremio.StremioMediaType.MOVIE
+        )
+    }
+    val destination = if (series) AppDestination.Series else AppDestination.Movies
+    val tabScaffold: StremioScaffoldContent = { _, title, subtitle, compact, header, topBar, content ->
+        scaffold(destination, title, subtitle, compact, header, topBar, content)
+    }
+    StremioVisibilityHost(
+        scaffold = tabScaffold,
+        onOpenSettings = { actions.navigate(AppDestination.Settings()) },
+        title = stringResource(R.string.stremio_browse_title),
+        content = { accessState ->
+            StremioBrowseScreen(
+                scaffold = tabScaffold,
+                showContinueWatching = accessState.showContinueWatching,
+                addonsViewModel = addonsViewModel,
+                browseViewModel = browseViewModel,
+                onManageAddons = {},
+                onOpenItem = { addonId, preview ->
+                    navController.navigate(StremioRoutePatterns.itemRoute(addonId, preview))
+                },
+                onOpenHistory = { history, originAddonId ->
+                    navController.navigate(StremioRoutePatterns.historyRoute(originAddonId, history))
+                }
+            )
+        }
+    )
+}

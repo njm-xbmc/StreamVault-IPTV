@@ -45,6 +45,8 @@ fun NavGraphBuilder.registerCatalogGraph(
     consumeMoviePresentationHint: (NavBackStackEntry) -> Unit,
     consumeSeriesPresentationHint: (NavBackStackEntry) -> Unit,
     stremioContent: @androidx.compose.runtime.Composable () -> Boolean = { false },
+    /** B2B STREAMVAULT: Movies/Series on a line without its own (true = series); null = the normal screens. */
+    b2bVodContent: (@androidx.compose.runtime.Composable (Boolean) -> Unit)? = null,
     decodeDestination: (String) -> AppDestination? = ::decodeCatalogReturnDestination,
 ) {
     composable(CatalogRoutePatterns.HOME) {
@@ -87,6 +89,10 @@ fun NavGraphBuilder.registerCatalogGraph(
     }
 
     composable(CatalogRoutePatterns.MOVIES) {
+        if (b2bVodContent != null && com.streamvault.domain.b2b.B2BManaged.locked && com.streamvault.domain.b2b.B2BManaged.addonVodOnly) {
+            b2bVodContent(false)
+            return@composable
+        }
         MoviesScreen(
             onMovieClick = { movie -> onOpenMovieDetail(movie, AppDestination.Movies) },
             onPlayMovie = { movie -> onPlayMovie(movie, AppDestination.Movies) },
@@ -97,6 +103,10 @@ fun NavGraphBuilder.registerCatalogGraph(
     }
 
     composable(CatalogRoutePatterns.SERIES) {
+        if (b2bVodContent != null && com.streamvault.domain.b2b.B2BManaged.locked && com.streamvault.domain.b2b.B2BManaged.addonVodOnly) {
+            b2bVodContent(true)
+            return@composable
+        }
         SeriesScreen(
             onFeaturedPlay = { history -> onPlayHistory(history, AppDestination.Series) },
             onSeriesClick = { series -> onOpenSeriesDetail(series, AppDestination.Series) },

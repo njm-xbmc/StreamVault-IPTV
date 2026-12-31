@@ -183,10 +183,10 @@ internal fun AppDestination.closedByPanel(): Boolean = com.streamvault.domain.b2
 }
 
 /**
- * B2B STREAMVAULT: on a line without movies and series of its own, Movies, Series and the combined catalogue open
- * the panel add-ons' movies and series (Extensions), from the menu, More or anywhere else.
+ * B2B STREAMVAULT: on a line without movies and series of its own, the combined catalogue opens the panel add-ons'
+ * catalogues (Extensions). Movies and Series stay on their own tabs, which then show that type's add-on catalogues.
  */
 internal fun AppDestination.panelDestination(): AppDestination =
     if (com.streamvault.domain.b2b.B2BManaged.locked && com.streamvault.domain.b2b.B2BManaged.addonVodOnly &&
-        (this == AppDestination.Movies || this == AppDestination.Series || this == AppDestination.Vod)
+        this == AppDestination.Vod
     ) AppDestination.Addons else this

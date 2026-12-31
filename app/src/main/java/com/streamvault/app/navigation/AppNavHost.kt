@@ -101,6 +101,14 @@ internal fun AppNavHost(
                     onOpen = { addonId, history -> navController.navigate(com.streamvault.feature.stremio.navigation.StremioRoutePatterns.historyRoute(addonId, history)) },
                     onDetails = { addonId, preview -> navController.navigate(com.streamvault.feature.stremio.navigation.StremioRoutePatterns.itemRoute(addonId, preview)) })
             },
+            b2bVodContent = { series ->
+                com.streamvault.feature.stremio.navigation.B2BVodBrowse(
+                    series = series,
+                    navController = navController,
+                    actions = actions,
+                    scaffold = appStremioScaffold(onTopLevelDestinationRequested)
+                )
+            },
             onTopLevelDestinationRequested = onTopLevelDestinationRequested,
             onOpenMovieDetail = catalogDetailActions::openMovieDetail,
             onOpenSeriesDetail = catalogDetailActions::openSeriesDetail,
