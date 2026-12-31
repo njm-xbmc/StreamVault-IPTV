@@ -39,6 +39,7 @@ class B2BSync @Inject constructor(
     private val movies: com.streamvault.domain.repository.MovieRepository,
     private val series: com.streamvault.domain.repository.SeriesRepository,
     private val plugins: com.streamvault.app.b2b.plugins.B2BPlugins,
+    private val settings: com.streamvault.domain.settings.SettingsPreferences,
 ) {
     enum class State { IDLE, WORKING, READY, FAILED }
 
@@ -96,6 +97,7 @@ class B2BSync @Inject constructor(
         val failure = attempt { applySources(payload, user, pass) }
         failure?.let { note("Sources failed: ${it::class.simpleName}: ${it.message}") }
         attempt { applyAddons(payload) }?.let { note("Add-ons failed: ${it::class.simpleName}: ${it.message}") }
+        attempt { applyPlayer(payload) }?.let { note("Player settings failed: ${it::class.simpleName}: ${it.message}") }
         attempt {
             val list = addons.observeAddons().first()
             note("Now on the device: ${providers.getProviders().first().size} providers, ${list.size} add-ons")
@@ -124,6 +126,23 @@ class B2BSync @Inject constructor(
 
     /** What the panel wants as providers: a stable key, so an unchanged source isn't set up again. */
     private data class Wanted(val key: String, val name: String, val xtream: Boolean, val url: String)
+
+    /**
+     * The panel's player buffer (STREAMVAULT app page). Set when the panel's choice changes, so a viewer's own
+     * choice in Playback settings stays until the panel changes it again.
+     */
+    private suspend fun applyPlayer(j: JSONObject) {
+        val want = when (j.optJSONObject("player")?.optString("buffer")) {
+            "auto" -> com.streamvault.domain.model.PlaybackBufferMode.AUTO
+            "medium" -> com.streamvault.domain.model.PlaybackBufferMode.MEDIUM
+            "large" -> com.streamvault.domain.model.PlaybackBufferMode.LARGE
+            else -> return
+        }
+        if (prefs.getString("buffer_applied", null) == want.name) return
+        settings.setPlayerPlaybackBufferMode(want)
+        prefs.edit().putString("buffer_applied", want.name).apply()
+        note("Player buffer set to ${want.name.lowercase()} from the panel")
+    }
 
     private suspend fun applySources(j: JSONObject, user: String, pass: String) {
         val wanted = buildList {
