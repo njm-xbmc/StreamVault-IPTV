@@ -140,7 +140,7 @@ internal fun B2BHomeScreen(
         )
     }
 
-    scaffold(AppDestination.Home, title, null, true, false, false) {
+    scaffold(AppDestination.Home, title, null, true, false, true) {
         val heroFocus = remember { FocusRequester() }
         var heroIndex by remember { mutableIntStateOf(0) }
         var heroFocused by remember { mutableStateOf(false) }
@@ -150,9 +150,19 @@ internal fun B2BHomeScreen(
                 heroIndex = (heroIndex + 1) % hero.size
             }
         }
-        LaunchedEffect(hero.isNotEmpty()) { if (hero.isNotEmpty() && !phone) runCatching { heroFocus.requestFocus() } }
+        val listState = androidx.compose.foundation.lazy.rememberLazyListState()
+        LaunchedEffect(hero.isNotEmpty()) {
+            if (hero.isNotEmpty() && !phone) {
+                runCatching { heroFocus.requestFocus() }
+                listState.scrollToItem(0)
+            }
+        }
+        // On the hero's buttons the whole hero shows: the page goes back to the top (the TV's focus scrolling
+        // would otherwise leave the hero half off the screen).
+        LaunchedEffect(heroFocused) { if (heroFocused) listState.animateScrollToItem(0) }
 
         LazyColumn(
+            state = listState,
             modifier = Modifier.fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(if (phone) spacing.md else 20.dp)
         ) {
@@ -227,7 +237,7 @@ private fun B2BHero(
     Box(
         Modifier
             .fillMaxWidth()
-            .height(if (phone) 260.dp else 340.dp)
+            .height(if (phone) 260.dp else 290.dp)
             .clip(BrowseShapes.Panel)
             .background(BrowseColors.SurfaceEmphasis)
     ) {
@@ -249,7 +259,7 @@ private fun B2BHero(
             Modifier
                 .align(Alignment.BottomStart)
                 .fillMaxWidth(if (phone) 1f else 0.6f)
-                .padding(if (phone) spacing.md else 28.dp),
+                .padding(if (phone) spacing.md else 24.dp),
             verticalArrangement = Arrangement.spacedBy(if (phone) spacing.xs else 10.dp)
         ) {
             Text(
@@ -267,7 +277,7 @@ private fun B2BHero(
             ).joinToString(" \u00b7 ")
             Text(facts, style = MaterialTheme.typography.bodyMedium, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
             meta.description?.takeIf(String::isNotBlank)?.let {
-                Text(it, style = MaterialTheme.typography.bodyMedium, color = Color.White, maxLines = if (phone) 2 else 3, overflow = TextOverflow.Ellipsis)
+                Text(it, style = MaterialTheme.typography.bodyMedium, color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                 if (meta.type == StremioMediaType.MOVIE) {
@@ -327,7 +337,7 @@ private fun B2BPosterTile(meta: StremioMetaPreview, caption: String, progress: F
     onLongClick: (() -> Unit)? = null) {
     val spacing = LocalAppSpacing.current
     val description = stringResource(R.string.stremio_catalog_item_a11y, meta.name, meta.releaseInfo.orEmpty())
-    Column(Modifier.width(if (phone) 112.dp else 150.dp), verticalArrangement = Arrangement.spacedBy(spacing.xxs)) {
+    Column(Modifier.width(if (phone) 112.dp else 132.dp), verticalArrangement = Arrangement.spacedBy(spacing.xxs)) {
         TvClickableSurface(
             onClick = onClick,
             onLongClick = onLongClick,
